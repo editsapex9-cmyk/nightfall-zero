@@ -649,6 +649,26 @@
   margin-top: 12px !important;
   flex-wrap: wrap;
 }
+/* === TACTICAL HIPFIRE CROSSHAIR === */
+.center-dot {
+  position: relative;
+  width: 3px !important;
+  height: 3px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.95) !important;
+  border-radius: 50%;
+  transition: opacity 0.12s ease;
+}
+.xhair-tick {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
+  border-radius: 1px;
+}
+.xhair-tick.top { width: 1.5px; height: 7px; left: 50%; bottom: 7px; transform: translateX(-50%); }
+.xhair-tick.bottom { width: 1.5px; height: 7px; left: 50%; top: 7px; transform: translateX(-50%); }
+.xhair-tick.left { height: 1.5px; width: 7px; top: 50%; right: 7px; transform: translateY(-50%); }
+.xhair-tick.right { height: 1.5px; width: 7px; top: 50%; left: 7px; transform: translateY(-50%); }
 
 
 

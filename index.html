@@ -106,9 +106,14 @@
           <div class="osd-meta dim">ENC: AES-256 // MIC: AUTO-GAIN // BAT 94%</div>
         </div>
 
-        <!-- Center Subtle Hit Indicator & Optional Center Dot -->
+        <!-- Center Tactical Hipfire Crosshair & Hit Indicator -->
         <div id="center-reticle" class="center-reticle">
-          <div id="center-dot" class="center-dot hidden"></div>
+          <div id="center-dot" class="center-dot">
+            <span class="xhair-tick top"></span>
+            <span class="xhair-tick bottom"></span>
+            <span class="xhair-tick left"></span>
+            <span class="xhair-tick right"></span>
+          </div>
           <div id="hit-marker" class="hit-marker"></div>
         </div>
 
@@ -289,8 +294,8 @@
               <span>Toggle ADS (Instead of Hold RMB)</span>
             </label>
             <label class="setting-check">
-              <input id="set-crosshair" type="checkbox" />
-              <span>Subtle Center Reference Dot</span>
+              <input id="set-crosshair" type="checkbox" checked />
+              <span>Tactical Hipfire Crosshair</span>
             </label>
           </div>
 

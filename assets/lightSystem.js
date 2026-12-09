@@ -258,10 +258,47 @@
       }
     }
 
-    // Pre-compile shaders once per map change (no lighting/exposure changes)
+    // --- E. Tactical Hipfire Crosshair (visible in hipfire, fades out in ADS) ---
+    const xhairEl = document.getElementById('center-dot');
+    const xhairToggle = document.getElementById('set-crosshair');
+    if (xhairEl) {
+      const enabled = xhairToggle ? xhairToggle.checked : true;
+      const showXhair = hudVisible && enabled;
+      xhairEl.classList.toggle('hidden', !showXhair);
+      if (showXhair) {
+        const adsAmt = w && typeof w.adsAmount === 'number' ? w.adsAmount : (p && p.ads ? 1 : 0);
+        const alpha = Math.max(0, 1 - adsAmt * 2.2);
+        xhairEl.style.opacity = alpha.toFixed(2);
+      }
+    }
+
+    // Pre-compile shaders & sharpen textures once per map change (no lighting/exposure changes)
     if (g.map && g.map !== lastMap) {
       lastMap = g.map;
       try {
+        if (g.scene && g.renderer) {
+          const maxAniso = g.renderer.capabilities && typeof g.renderer.capabilities.getMaxAnisotropy === 'function'
+            ? Math.min(8, g.renderer.capabilities.getMaxAnisotropy() || 4)
+            : 4;
+          const texKeys = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'alphaMap', 'emissiveMap'];
+          g.scene.traverse((obj) => {
+            if (!obj || !obj.material) return;
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const m of mats) {
+              if (!m) continue;
+              for (const k of texKeys) {
+                const tex = m[k];
+                if (tex && tex.isTexture && !tex.isRenderTargetTexture && tex.image && (tex.image.width > 16 || tex.image.height > 16)) {
+                  if (tex.anisotropy < maxAniso) tex.anisotropy = maxAniso;
+                  if (tex.minFilter !== 1008) tex.minFilter = 1008;
+                  if (tex.magFilter !== 1006) tex.magFilter = 1006;
+                  tex.generateMipmaps = true;
+                  tex.needsUpdate = true;
+                }
+              }
+            }
+          });
+        }
         if (g.renderer && g.scene && g.camera && typeof g.renderer.compile === 'function') {
           g.renderer.compile(g.scene, g.camera);
         }

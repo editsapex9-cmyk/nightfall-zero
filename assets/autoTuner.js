@@ -34,22 +34,22 @@
 
   if (isSoftware || isWeakIntel || cores <= 4 || ram <= 4) {
     profile = 'PERFORMANCE';
-    pixelRatio = 0.75;
+    pixelRatio = 0.95;
     shadows = false;
     bloom = true;
   } else if (isHighEnd && cores >= 8 && ram >= 8) {
     profile = 'ULTRA';
-    pixelRatio = Math.min(dpr, 1.25);
+    pixelRatio = Math.min(dpr, 1.5);
     shadows = false;
     bloom = true;
   } else if (isMidAppleOrDiscrete && cores >= 6) {
     profile = 'HIGH';
-    pixelRatio = Math.min(dpr, 1.05);
+    pixelRatio = Math.min(dpr, 1.35);
     shadows = false;
     bloom = true;
   } else {
     profile = 'BALANCED';
-    pixelRatio = 0.88;
+    pixelRatio = 1.15;
     shadows = false;
     bloom = true;
   }
@@ -66,24 +66,24 @@
 
   window.__SET_QUALITY__ = function (tier) {
     const g = window.__GAME__;
-    let pr = 0.88;
-    let bl = false;
+    let pr = 1.15;
+    let bl = true;
     let sh = false;
     let prof = 'BALANCED';
 
     if (tier === 'LOW') {
       prof = 'PERFORMANCE';
-      pr = 0.72;
+      pr = 0.92;
       bl = false;
       sh = false;
     } else if (tier === 'MED') {
       prof = 'BALANCED';
-      pr = 0.9;
-      bl = false;
+      pr = 1.15;
+      bl = true;
       sh = false;
     } else if (tier === 'HIGH') {
       prof = 'ULTRA';
-      pr = Math.min(window.devicePixelRatio || 1, 1.25);
+      pr = Math.min(window.devicePixelRatio || 1, 1.5);
       bl = true;
       sh = true;
     }
