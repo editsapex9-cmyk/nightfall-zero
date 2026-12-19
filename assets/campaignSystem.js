@@ -133,6 +133,197 @@
     }
   }
 
+  // --- Cinematic Mission-Start Cutscene (CoD-style letterbox + typewriter) ---
+  let cutsceneActive = false;
+  let cutsceneTimer = null;
+
+  function playMissionCutscene(m) {
+    const old = document.getElementById('nfz-cutscene-overlay');
+    if (old) old.remove();
+    if (cutsceneTimer) { clearTimeout(cutsceneTimer); cutsceneTimer = null; }
+    cutsceneActive = true;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'nfz-cutscene-overlay';
+    wrap.style.cssText = [
+      'position:fixed', 'inset:0', 'z-index:9998',
+      'pointer-events:auto', 'display:flex', 'flex-direction:column',
+      'justify-content:space-between', 'background:rgba(2,5,10,0.42)',
+      'transition:opacity 0.55s ease', 'font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif'
+    ].join(';');
+
+    const topBar = document.createElement('div');
+    topBar.style.cssText = 'height:12vh;background:#020408;border-bottom:1px solid rgba(126,231,255,0.22);display:flex;align-items:flex-end;justify-content:space-between;padding:10px 26px;color:#7ee7ff;font-size:11px;letter-spacing:0.16em;';
+    const topLeft = document.createElement('span');
+    topLeft.textContent = `CLASSIFIED // ${state.callsign} // ${m.sectorLabel}`;
+    const topRight = document.createElement('span');
+    topRight.textContent = 'CAM-04 • LIVE FEED';
+    topBar.append(topLeft, topRight);
+
+    const center = document.createElement('div');
+    center.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 42px 34px;background:linear-gradient(to top, rgba(2,4,8,0.88), rgba(2,4,8,0) 62%);direction:rtl;';
+
+    const actTag = document.createElement('div');
+    actTag.style.cssText = 'font-size:12px;font-weight:700;color:#fbbf24;letter-spacing:0.16em;margin-bottom:4px;direction:ltr;text-align:right;';
+    actTag.textContent = `${m.code} — ${m.title}`;
+
+    const faH = document.createElement('div');
+    faH.style.cssText = 'font-size:30px;font-weight:800;color:#f8fafc;text-shadow:0 4px 20px rgba(0,0,0,0.85);margin-bottom:8px;';
+    faH.textContent = m.faTitle;
+
+    const line = document.createElement('div');
+    line.style.cssText = 'font-size:14px;color:#cbd5e1;max-width:620px;line-height:1.7;min-height:24px;';
+
+    const goal = document.createElement('div');
+    goal.style.cssText = 'margin-top:10px;font-size:12px;color:#7ee7ff;direction:ltr;text-align:right;letter-spacing:0.06em;';
+    goal.textContent = `OBJECTIVE: ELIMINATE ${m.targetKills} HOSTILES  •  REWARD: +$${m.reward}`;
+
+    center.append(actTag, faH, line, goal);
+
+    const botBar = document.createElement('div');
+    botBar.style.cssText = 'height:12vh;background:#020408;border-top:1px solid rgba(126,231,255,0.22);display:flex;align-items:flex-start;justify-content:space-between;padding:12px 26px;';
+
+    const skipBtn = document.createElement('button');
+    skipBtn.type = 'button';
+    skipBtn.style.cssText = 'padding:6px 14px;border-radius:6px;border:1px solid rgba(126,231,255,0.45);background:rgba(12,24,38,0.8);color:#e6f7ff;font-size:11px;font-weight:700;letter-spacing:0.1em;cursor:pointer;';
+    skipBtn.textContent = 'SKIP [SPACE]';
+
+    const status = document.createElement('span');
+    status.style.cssText = 'font-size:11px;color:#64748b;letter-spacing:0.12em;';
+    status.textContent = 'OPERATION NIGHTFALL // BLACKSITE-09';
+
+    botBar.append(status, skipBtn);
+    wrap.append(topBar, center, botBar);
+    document.body.appendChild(wrap);
+
+    // Typewriter effect
+    const fullText = m.briefing;
+    let charIdx = 0;
+    const typeId = setInterval(() => {
+      if (!cutsceneActive || charIdx >= fullText.length) {
+        clearInterval(typeId);
+        return;
+      }
+      charIdx++;
+      line.textContent = fullText.slice(0, charIdx);
+    }, 34);
+
+    // Subtle radio click if sound exists
+    try {
+      const g = window.__GAME__;
+      if (g && g.sound && g.sound.playReloadSound) g.sound.playReloadSound('fire_mode');
+    } catch {}
+
+    function closeCutscene() {
+      if (!cutsceneActive) return;
+      cutsceneActive = false;
+      clearInterval(typeId);
+      if (cutsceneTimer) { clearTimeout(cutsceneTimer); cutsceneTimer = null; }
+      window.removeEventListener('keydown', onSkipKey);
+      wrap.style.opacity = '0';
+      setTimeout(() => { if (wrap.parentNode) wrap.remove(); }, 560);
+    }
+
+    function onSkipKey(e) {
+      if (e.code === 'Space' || e.code === 'Escape' || e.code === 'Enter') {
+        e.preventDefault();
+        closeCutscene();
+      }
+    }
+
+    skipBtn.addEventListener('click', closeCutscene);
+    window.addEventListener('keydown', onSkipKey);
+    cutsceneTimer = setTimeout(closeCutscene, 5600);
+  }
+
+  // --- Enemy Archetype System (4 distinct classes using Soldier.glb @ full PBR quality) ---
+  const ARCHETYPES = {
+    RECON:     { label: 'RECON',     scale: 0.94, hp: 75,  tint: [0.68, 0.88, 0.66], speed: 1.22, bonus: 0 },
+    RIFLEMAN:  { label: 'RIFLEMAN',  scale: 1.00, hp: 100, tint: [0.85, 0.88, 0.92], speed: 1.00, bonus: 0 },
+    ENFORCER:  { label: 'ENFORCER',  scale: 1.08, hp: 175, tint: [0.46, 0.50, 0.58], speed: 0.86, bonus: 75 },
+    COMMANDER: { label: 'COMMANDER', scale: 1.12, hp: 240, tint: [0.95, 0.48, 0.44], speed: 0.94, bonus: 250 }
+  };
+  const archMatCache = new Map();
+
+  function pickArchetype(idx, missionId) {
+    const mId = Number.isInteger(missionId) ? missionId : 0;
+    if (mId >= 3 && idx === 0) return 'COMMANDER';
+    if (mId >= 2 && idx === 0) return 'ENFORCER';
+    const r = (idx * 37 + mId * 13) % 10;
+    if (mId >= 2 && r >= 8) return 'COMMANDER';
+    if (r >= 6) return 'ENFORCER';
+    if (r <= 2) return 'RECON';
+    return 'RIFLEMAN';
+  }
+
+  function applyArchetype(enemy, archKey) {
+    if (!enemy || enemy._nfzArchApplied) return;
+    const arch = ARCHETYPES[archKey] || ARCHETYPES.RIFLEMAN;
+    enemy._nfzArchApplied = true;
+    enemy._nfzArch = archKey;
+
+    enemy.maxHp = arch.hp;
+    enemy.hp = arch.hp;
+    if (typeof enemy.moveSpeed === 'number') enemy.moveSpeed *= arch.speed;
+
+    const root = enemy.mesh || enemy.group || enemy.root;
+    if (root && root.scale && typeof root.scale.setScalar === 'function') {
+      root.scale.setScalar(arch.scale);
+      root.traverse((obj) => {
+        if (!obj || !obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        const next = mats.map((mat) => {
+          if (!mat || !mat.color) return mat;
+          const ck = `${archKey}_${mat.uuid}`;
+          if (!archMatCache.has(ck)) {
+            const c = mat.clone();
+            c.color.setRGB(
+              Math.min(1, c.color.r * arch.tint[0]),
+              Math.min(1, c.color.g * arch.tint[1]),
+              Math.min(1, c.color.b * arch.tint[2])
+            );
+            archMatCache.set(ck, c);
+          }
+          return archMatCache.get(ck);
+        });
+        obj.material = Array.isArray(obj.material) ? next : next[0];
+      });
+    }
+  }
+
+  function tickEnemyDiversity() {
+    const g = window.__GAME__;
+    if (!g || !g.enemies || !Array.isArray(g.enemies.enemies)) return;
+    const foes = g.enemies.enemies;
+    let announcedHeavy = false;
+    for (let i = 0; i < foes.length; i++) {
+      const f = foes[i];
+      if (!f) continue;
+      if (!f._nfzArchApplied && f.state !== 'dead') {
+        const archKey = pickArchetype(i, state.activeMission);
+        applyArchetype(f, archKey);
+        if (!announcedHeavy && (archKey === 'COMMANDER' || archKey === 'ENFORCER')) {
+          announcedHeavy = true;
+          pushToast(
+            archKey === 'COMMANDER'
+              ? '[INTEL]: SYNDICATE COMMANDER DETECTED (+$250 BOUNTY)'
+              : '[INTEL]: HEAVY ENFORCER IN SECTOR',
+            archKey === 'COMMANDER' ? '#f87171' : '#fbbf24'
+          );
+        }
+      } else if (f._nfzArchApplied && f.state === 'dead' && !f._nfzBonusPaid) {
+        f._nfzBonusPaid = true;
+        const arch = ARCHETYPES[f._nfzArch];
+        if (arch && arch.bonus > 0 && typeof window.__ARMORY_AWARD__ === 'function') {
+          window.__ARMORY_AWARD__(arch.bonus);
+          pushToast(`${arch.label} DOWN (+$${arch.bonus})`, '#fbbf24');
+        }
+      }
+    }
+  }
+
+  setInterval(tickEnemyDiversity, 450);
+
   function selectSectorAndDeploy(missionIdx) {
     const m = MISSIONS[missionIdx];
     if (!m) return;
@@ -157,9 +348,9 @@
       const modeBtn = document.getElementById(m.mode === 'sweep' ? 'btn-play-sweep' : 'btn-play-raid');
       if (modeBtn) modeBtn.click();
       setTimeout(() => {
-        pushToast(`[${m.code}] ${m.title} — TARGET: ${m.targetKills} KILLS`, '#7ee7ff');
+        playMissionCutscene(m);
         updateTrackerTitle();
-      }, 650);
+      }, 280);
     }, 120);
   }
 
