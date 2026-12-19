@@ -21,9 +21,10 @@
   const gpuLower = gpu.toLowerCase();
 
   let profile = 'BALANCED';
-  let pixelRatio = 0.9;
+  let pixelRatio = 1.15;
   let shadows = false;
   let bloom = true;
+  let anisotropy = 4;
 
   const isSoftware = gpuLower.includes('swiftshader') || gpuLower.includes('llvmpipe');
   const isWeakIntel = /intel|uhd|iris|hd graphics|mali|adreno/i.test(gpuLower);
@@ -34,24 +35,28 @@
 
   if (isSoftware || isWeakIntel || cores <= 4 || ram <= 4) {
     profile = 'PERFORMANCE';
-    pixelRatio = 0.95;
+    pixelRatio = 0.78;
     shadows = false;
-    bloom = true;
+    bloom = false;
+    anisotropy = 2;
   } else if (isHighEnd && cores >= 8 && ram >= 8) {
     profile = 'ULTRA';
     pixelRatio = Math.min(dpr, 1.5);
     shadows = false;
     bloom = true;
+    anisotropy = 8;
   } else if (isMidAppleOrDiscrete && cores >= 6) {
     profile = 'HIGH';
     pixelRatio = Math.min(dpr, 1.35);
     shadows = false;
     bloom = true;
+    anisotropy = 8;
   } else {
     profile = 'BALANCED';
     pixelRatio = 1.15;
     shadows = false;
     bloom = true;
+    anisotropy = 4;
   }
 
   window.__AUTO_TUNE__ = {
@@ -61,7 +66,8 @@
     profile,
     pixelRatio,
     shadows,
-    bloom
+    bloom,
+    anisotropy
   };
 
   window.__SET_QUALITY__ = function (tier) {
@@ -69,29 +75,34 @@
     let pr = 1.15;
     let bl = true;
     let sh = false;
+    let aniso = 4;
     let prof = 'BALANCED';
 
     if (tier === 'LOW') {
       prof = 'PERFORMANCE';
-      pr = 0.92;
+      pr = 0.78;
       bl = false;
       sh = false;
+      aniso = 2;
     } else if (tier === 'MED') {
       prof = 'BALANCED';
       pr = 1.15;
       bl = true;
       sh = false;
+      aniso = 4;
     } else if (tier === 'HIGH') {
       prof = 'ULTRA';
       pr = Math.min(window.devicePixelRatio || 1, 1.5);
       bl = true;
       sh = true;
+      aniso = 8;
     }
 
     window.__AUTO_TUNE__.profile = prof;
     window.__AUTO_TUNE__.pixelRatio = pr;
     window.__AUTO_TUNE__.bloom = bl;
     window.__AUTO_TUNE__.shadows = sh;
+    window.__AUTO_TUNE__.anisotropy = aniso;
 
     if (g && g.renderer) {
       g.renderer.setPixelRatio(pr);

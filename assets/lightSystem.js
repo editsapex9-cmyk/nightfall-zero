@@ -272,14 +272,18 @@
       }
     }
 
-    // Pre-compile shaders & sharpen textures once per map change (no lighting/exposure changes)
+    // Pre-compile shaders & sharpen textures once per map change (no forced full-GPU re-upload)
     if (g.map && g.map !== lastMap) {
       lastMap = g.map;
       try {
+        const tune = window.__AUTO_TUNE__ || {};
+        const isPerf = tune.profile === 'PERFORMANCE';
+        const targetAniso = typeof tune.anisotropy === 'number' ? tune.anisotropy : (isPerf ? 2 : 8);
+
         if (g.scene && g.renderer) {
           const maxAniso = g.renderer.capabilities && typeof g.renderer.capabilities.getMaxAnisotropy === 'function'
-            ? Math.min(8, g.renderer.capabilities.getMaxAnisotropy() || 4)
-            : 4;
+            ? Math.min(targetAniso, g.renderer.capabilities.getMaxAnisotropy() || targetAniso)
+            : targetAniso;
           const texKeys = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap', 'alphaMap', 'emissiveMap'];
           g.scene.traverse((obj) => {
             if (!obj || !obj.material) return;
@@ -289,18 +293,26 @@
               for (const k of texKeys) {
                 const tex = m[k];
                 if (tex && tex.isTexture && !tex.isRenderTargetTexture && tex.image && (tex.image.width > 16 || tex.image.height > 16)) {
-                  if (tex.anisotropy < maxAniso) tex.anisotropy = maxAniso;
-                  if (tex.minFilter !== 1008) tex.minFilter = 1008;
-                  if (tex.magFilter !== 1006) tex.magFilter = 1006;
-                  tex.generateMipmaps = true;
-                  tex.needsUpdate = true;
+                  if (tex.anisotropy !== maxAniso && tex.anisotropy < maxAniso) {
+                    tex.anisotropy = maxAniso;
+                  }
+                  if (!isPerf) {
+                    if (tex.minFilter !== 1008) tex.minFilter = 1008;
+                    if (tex.magFilter !== 1006) tex.magFilter = 1006;
+                    tex.generateMipmaps = true;
+                  }
                 }
               }
             }
           });
         }
-        if (g.renderer && g.scene && g.camera && typeof g.renderer.compile === 'function') {
-          g.renderer.compile(g.scene, g.camera);
+        // Defer shader pre-compile and skip synchronous full-scene compile on weak GPUs
+        if (!isPerf && g.renderer && g.scene && g.camera && typeof g.renderer.compile === 'function') {
+          requestAnimationFrame(() => {
+            try {
+              if (g.renderer && g.scene && g.camera) g.renderer.compile(g.scene, g.camera);
+            } catch {}
+          });
         }
       } catch {}
     }

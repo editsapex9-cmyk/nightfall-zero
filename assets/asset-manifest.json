@@ -1,0 +1,346 @@
+{
+  "version": "nfzero-cache-v1",
+  "totalBytes": 57068838,
+  "files": [
+    {
+      "url": "./index.html",
+      "size": 16011
+    },
+    {
+      "url": "./models/FpsRig.glb",
+      "size": 870400
+    },
+    {
+      "url": "./models/Soldier.glb",
+      "size": 2160468
+    },
+    {
+      "url": "./models/leo_gun.glb",
+      "size": 20913520
+    },
+    {
+      "url": "./asylum/textures/concrete_wall_001/diff_4k.jpg",
+      "size": 79320
+    },
+    {
+      "url": "./asylum/textures/concrete_wall_001/nor_gl_4k.jpg",
+      "size": 179270
+    },
+    {
+      "url": "./asylum/textures/concrete_wall_001/rough_4k.jpg",
+      "size": 156479
+    },
+    {
+      "url": "./asylum/textures/wood_peeling_paint_weathered/diff_4k.jpg",
+      "size": 890162
+    },
+    {
+      "url": "./asylum/textures/wood_peeling_paint_weathered/nor_gl_4k.jpg",
+      "size": 892366
+    },
+    {
+      "url": "./asylum/textures/wood_peeling_paint_weathered/rough_4k.jpg",
+      "size": 357967
+    },
+    {
+      "url": "./asylum/textures/red_brick_plaster_patch_02/diff_4k.jpg",
+      "size": 829234
+    },
+    {
+      "url": "./asylum/textures/red_brick_plaster_patch_02/nor_gl_4k.jpg",
+      "size": 648613
+    },
+    {
+      "url": "./asylum/textures/red_brick_plaster_patch_02/rough_4k.jpg",
+      "size": 228852
+    },
+    {
+      "url": "./asylum/textures/damaged_concrete_floor_02/diff_4k.jpg",
+      "size": 442446
+    },
+    {
+      "url": "./asylum/textures/damaged_concrete_floor_02/nor_gl_4k.jpg",
+      "size": 792691
+    },
+    {
+      "url": "./asylum/textures/damaged_concrete_floor_02/rough_4k.jpg",
+      "size": 284823
+    },
+    {
+      "url": "./asylum/textures/peeling_painted_wall/diff_4k.jpg",
+      "size": 440121
+    },
+    {
+      "url": "./asylum/textures/peeling_painted_wall/nor_gl_4k.jpg",
+      "size": 910482
+    },
+    {
+      "url": "./asylum/textures/peeling_painted_wall/rough_4k.jpg",
+      "size": 134529
+    },
+    {
+      "url": "./asylum/textures/rusty_metal_02/diff_4k.jpg",
+      "size": 564932
+    },
+    {
+      "url": "./asylum/textures/rusty_metal_02/nor_gl_4k.jpg",
+      "size": 403156
+    },
+    {
+      "url": "./asylum/textures/rusty_metal_02/rough_4k.jpg",
+      "size": 135023
+    },
+    {
+      "url": "./asylum/textures/concrete_floor_worn_001/diff_4k.jpg",
+      "size": 118806
+    },
+    {
+      "url": "./asylum/textures/concrete_floor_worn_001/nor_gl_4k.jpg",
+      "size": 110906
+    },
+    {
+      "url": "./asylum/textures/concrete_floor_worn_001/rough_4k.jpg",
+      "size": 181942
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/modular_industrial_pipes_01.bin",
+      "size": 515160
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/modular_industrial_pipes_01.gltf",
+      "size": 15014
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group01_arm_1k.jpg",
+      "size": 860825
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group01_diff_1k.jpg",
+      "size": 553576
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+      "size": 674568
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group02_arm_1k.jpg",
+      "size": 898932
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group02_diff_1k.jpg",
+      "size": 580676
+    },
+    {
+      "url": "./asylum/models/modular_industrial_pipes_01/textures/modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+      "size": 725187
+    },
+    {
+      "url": "./asylum/models/mounted_fluorescent_lights/mounted_fluorescent_lights.bin",
+      "size": 551720
+    },
+    {
+      "url": "./asylum/models/mounted_fluorescent_lights/mounted_fluorescent_lights.gltf",
+      "size": 21071
+    },
+    {
+      "url": "./asylum/models/mounted_fluorescent_lights/textures/mounted_fluorescent_lights_arm_1k.jpg",
+      "size": 652812
+    },
+    {
+      "url": "./asylum/models/mounted_fluorescent_lights/textures/mounted_fluorescent_lights_diff_1k.jpg",
+      "size": 299833
+    },
+    {
+      "url": "./asylum/models/mounted_fluorescent_lights/textures/mounted_fluorescent_lights_emission_1k.jpg",
+      "size": 71330
+    },
+    {
+      "url": "./asylum/models/mounted_fluorescent_lights/textures/mounted_fluorescent_lights_nor_gl_1k.jpg",
+      "size": 267596
+    },
+    {
+      "url": "./asylum/models/medical_box/medical_box.bin",
+      "size": 127972
+    },
+    {
+      "url": "./asylum/models/medical_box/medical_box.gltf",
+      "size": 8820
+    },
+    {
+      "url": "./asylum/models/medical_box/textures/medical_box_arm_1k.jpg",
+      "size": 805882
+    },
+    {
+      "url": "./asylum/models/medical_box/textures/medical_box_diff_1k.jpg",
+      "size": 674432
+    },
+    {
+      "url": "./asylum/models/medical_box/textures/medical_box_nor_gl_1k.jpg",
+      "size": 358278
+    },
+    {
+      "url": "./asylum/models/caged_hanging_light/caged_hanging_light.bin",
+      "size": 711056
+    },
+    {
+      "url": "./asylum/models/caged_hanging_light/caged_hanging_light.gltf",
+      "size": 3098
+    },
+    {
+      "url": "./asylum/models/caged_hanging_light/textures/caged_hanging_light_arm_1k.jpg",
+      "size": 958332
+    },
+    {
+      "url": "./asylum/models/caged_hanging_light/textures/caged_hanging_light_diff_1k.jpg",
+      "size": 606043
+    },
+    {
+      "url": "./asylum/models/caged_hanging_light/textures/caged_hanging_light_emissive_1k.jpg",
+      "size": 64111
+    },
+    {
+      "url": "./asylum/models/caged_hanging_light/textures/caged_hanging_light_nor_gl_1k.jpg",
+      "size": 723864
+    },
+    {
+      "url": "./asylum/models/power_box_01/power_box_01.bin",
+      "size": 782096
+    },
+    {
+      "url": "./asylum/models/power_box_01/power_box_01.gltf",
+      "size": 4417
+    },
+    {
+      "url": "./asylum/models/power_box_01/textures/power_box_01_arm_1k.jpg",
+      "size": 801803
+    },
+    {
+      "url": "./asylum/models/power_box_01/textures/power_box_01_diff_1k.jpg",
+      "size": 490782
+    },
+    {
+      "url": "./asylum/models/power_box_01/textures/power_box_01_nor_gl_1k.jpg",
+      "size": 646545
+    },
+    {
+      "url": "./asylum/models/wheelchair_01/wheelchair_01.bin",
+      "size": 1183752
+    },
+    {
+      "url": "./asylum/models/wheelchair_01/wheelchair_01.gltf",
+      "size": 2702
+    },
+    {
+      "url": "./asylum/models/wheelchair_01/textures/wheelchair_01_arm_1k.jpg",
+      "size": 225508
+    },
+    {
+      "url": "./asylum/models/wheelchair_01/textures/wheelchair_01_diff_1k.jpg",
+      "size": 126137
+    },
+    {
+      "url": "./asylum/models/wheelchair_01/textures/wheelchair_01_nor_gl_1k.jpg",
+      "size": 210295
+    },
+    {
+      "url": "./asylum/models/old_bed_frame/old_bed_frame.bin",
+      "size": 1864580
+    },
+    {
+      "url": "./asylum/models/old_bed_frame/old_bed_frame.gltf",
+      "size": 3326
+    },
+    {
+      "url": "./asylum/models/old_bed_frame/textures/old_bed_frame_arm_1k.jpg",
+      "size": 831931
+    },
+    {
+      "url": "./asylum/models/old_bed_frame/textures/old_bed_frame_diff_1k.jpg",
+      "size": 699001
+    },
+    {
+      "url": "./asylum/models/old_bed_frame/textures/old_bed_frame_nor_gl_1k.jpg",
+      "size": 642790
+    },
+    {
+      "url": "./assets/armorySystem.js",
+      "size": 18569
+    },
+    {
+      "url": "./assets/autoTuner.js",
+      "size": 4237
+    },
+    {
+      "url": "./assets/codHud.js",
+      "size": 5345
+    },
+    {
+      "url": "./assets/codSystems.js",
+      "size": 10704
+    },
+    {
+      "url": "./assets/coopMultiplayer.js",
+      "size": 17025
+    },
+    {
+      "url": "./assets/fc6Objectives.js",
+      "size": 3371
+    },
+    {
+      "url": "./assets/fc6StealthAI.js",
+      "size": 9601
+    },
+    {
+      "url": "./assets/index-BczVqbWh.css",
+      "size": 28343
+    },
+    {
+      "url": "./assets/index-BkrlARXL.js",
+      "size": 903871
+    },
+    {
+      "url": "./assets/lightSystem.js",
+      "size": 11738
+    },
+    {
+      "url": "./assets/preloader.js",
+      "size": 8756
+    },
+    {
+      "url": "./assets/readme-banner.svg",
+      "size": 3650
+    },
+    {
+      "url": "./assets/vfx4k.js",
+      "size": 2886
+    },
+    {
+      "url": "./assets/sfx/carbine.wav",
+      "size": 24740
+    },
+    {
+      "url": "./assets/sfx/explosion.wav",
+      "size": 163214
+    },
+    {
+      "url": "./assets/sfx/sidearm.wav",
+      "size": 19448
+    },
+    {
+      "url": "./assets/sfx/suppressed.wav",
+      "size": 15920
+    },
+    {
+      "url": "./assets/vfx/explosion_fireball_opt.png",
+      "size": 741508
+    },
+    {
+      "url": "./assets/vfx/explosion_shockwave_opt.png",
+      "size": 1317996
+    },
+    {
+      "url": "./assets/vfx/explosion_smoke_opt.png",
+      "size": 769544
+    }
+  ]
+}
