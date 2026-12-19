@@ -1,6 +1,6 @@
 {
   "version": "nfzero-cache-v9",
-  "totalBytes": 57420331,
+  "totalBytes": 57420202,
   "count": 94,
   "files": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "url": "assets/index-BczVqbWh.css",
-      "size": 28343
+      "size": 28214
     },
     {
       "url": "assets/index-BkrlARXL.js",

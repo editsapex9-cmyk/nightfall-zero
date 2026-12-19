@@ -1,0 +1,179 @@
+name: Build Android APK (Capacitor)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Stage web assets into www
+        run: |
+          rm -rf www
+          mkdir -p www
+          cp index.html manifest.json sw.js www/
+          cp -R assets asylum models www/
+
+      - name: Initialize Capacitor Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "NIGHTFALL ZERO" "com.nightfallzero.game" --web-dir www
+          npx cap add android
+
+      - name: Harden AndroidManifest.xml & build.gradle (Release, R8, Version)
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - << 'EOF'
+          import os, re
+
+          # 1) Harden AndroidManifest.xml
+          m_path = "android/app/src/main/AndroidManifest.xml"
+          m = open(m_path, encoding="utf-8").read()
+          if "screenOrientation" not in m:
+              m = m.replace(
+                  'android:name=".MainActivity"',
+                  'android:name=".MainActivity"\n            android:screenOrientation="sensorLandscape"'
+              )
+          if 'android:allowBackup=' not in m:
+              m = m.replace(
+                  "<application",
+                  '<application\n        android:allowBackup="false"'
+              )
+          else:
+              m = re.sub(r'android:allowBackup="[^"]*"', 'android:allowBackup="false"', m)
+          if 'android:usesCleartextTraffic=' not in m:
+              m = m.replace(
+                  "<application",
+                  '<application\n        android:usesCleartextTraffic="false"'
+              )
+          else:
+              m = re.sub(r'android:usesCleartextTraffic="[^"]*"', 'android:usesCleartextTraffic="false"', m)
+          if "android.permission.INTERNET" not in m:
+              m = m.replace(
+                  "<application",
+                  '<uses-permission android:name="android.permission.INTERNET" />\n    <application'
+              )
+          open(m_path, "w", encoding="utf-8").write(m)
+
+          # 2) Compute versionName & monotonically increasing versionCode
+          ref = os.environ.get("REF_NAME", "")
+          run_no = int(os.environ.get("RUN_NUMBER", "1"))
+          ver_name = ref[1:] if re.match(r'^v\d+\.\d+\.\d+', ref) else f"1.0.{run_no}"
+          parts = re.findall(r'\d+', ver_name)[:3]
+          while len(parts) < 3:
+              parts.append("0")
+          maj, min_, pat = (int(x) for x in parts)
+          ver_code = maj * 10000 + min_ * 100 + pat
+          if ver_code < 1:
+              ver_code = run_no
+
+          # 3) Enable R8/ProGuard & optional release signing in app/build.gradle
+          g_path = "android/app/build.gradle"
+          g = open(g_path, encoding="utf-8").read()
+          g = re.sub(r'versionCode\s+\d+', f'versionCode {ver_code}', g)
+          g = re.sub(r'versionName\s+"[^"]*"', f'versionName "{ver_name}"', g)
+          g = re.sub(r'minifyEnabled\s+false', 'minifyEnabled true', g)
+          if 'shrinkResources' not in g:
+              g = g.replace('minifyEnabled true', 'minifyEnabled true\n            shrinkResources true')
+          signing_block = """
+              signingConfigs {
+                  release {
+                      if (project.hasProperty('RELEASE_STORE_FILE')) {
+                          storeFile file(RELEASE_STORE_FILE)
+                          storePassword RELEASE_STORE_PASSWORD
+                          keyAlias RELEASE_KEY_ALIAS
+                          keyPassword RELEASE_KEY_PASSWORD
+                      }
+                  }
+              }
+          """
+          if 'signingConfigs' not in g:
+              g = g.replace('buildTypes {', signing_block + '\n    buildTypes {')
+          if 'signingConfig signingConfigs.release' not in g:
+              g = g.replace(
+                  'minifyEnabled true',
+                  'signingConfig (project.hasProperty("RELEASE_STORE_FILE") ? signingConfigs.release : signingConfigs.debug)\n            minifyEnabled true'
+              )
+          open(g_path, "w", encoding="utf-8").write(g)
+
+          # 4) Strip Log.d/Log.v/Log.i in release via proguard-rules.pro
+          p_path = "android/app/proguard-rules.pro"
+          extra_rules = """
+          # Strip debug/verbose/info Android logs in Release builds
+          -assumenosideeffects class android.util.Log {
+              public static boolean isLoggable(java.lang.String, int);
+              public static int v(...);
+              public static int d(...);
+              public static int i(...);
+          }
+          """
+          prev = open(p_path, encoding="utf-8").read() if os.path.exists(p_path) else ""
+          if "assumenosideeffects class android.util.Log" not in prev:
+              open(p_path, "w", encoding="utf-8").write(prev + "\n" + extra_rules)
+
+          print(f"Configured Android build: versionName={ver_name}, versionCode={ver_code}")
+          EOF
+
+      - name: Sync Capacitor & Build APK (Signed Release if secrets set)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.jks
+            ./gradlew assembleRelease \
+              -PRELEASE_STORE_FILE=release.jks \
+              -PRELEASE_STORE_PASSWORD="$ANDROID_KEYSTORE_PASSWORD" \
+              -PRELEASE_KEY_ALIAS="$ANDROID_KEY_ALIAS" \
+              -PRELEASE_KEY_PASSWORD="$ANDROID_KEY_PASSWORD"
+            cp app/build/outputs/apk/release/app-release.apk ../NIGHTFALL-ZERO-Android.apk
+            echo "Built SIGNED RELEASE APK for Myket / Cafe Bazaar."
+          else
+            echo "::warning::Release keystore secrets not configured; building DEBUG APK (NOT accepted by Myket/Cafe Bazaar)."
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../NIGHTFALL-ZERO-Android.apk
+          fi
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NIGHTFALL-ZERO-Android
+          path: NIGHTFALL-ZERO-Android.apk
+
+      - name: Publish Android APK to GitHub Release (on tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "سقوط شب // صفر — NIGHTFALL // ZERO (${{ github.ref_name }})"
+          draft: false
+          prerelease: false
+          files: NIGHTFALL-ZERO-Android.apk
