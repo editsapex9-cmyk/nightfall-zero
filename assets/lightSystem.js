@@ -218,6 +218,105 @@
 
 
 
+    // --- C. Tactile Tactical Reload Motion (adds weight, cant, mag-slap jolt & bolt snap) ---
+    if (!updateLights._rl) {
+      updateLights._rl = { wasReloading: false, pulses: new Set(), px: 0, py: 0, pz: 0, rx: 0, ry: 0, rz: 0 };
+    }
+    const rl = updateLights._rl;
+    const isReloading = !!(hudVisible && w && w.reloading && typeof w.reloadTimer === 'number');
+    if (isReloading) {
+      const spec = typeof w.getActiveSpec === 'function' ? w.getActiveSpec() : null;
+      const dur = (spec && spec.reloadDuration) || (w.activeId === 'sidearm' ? 1.75 : w.activeId === 'mk18' ? 2.15 : 2.3);
+      const t = Math.max(0, Math.min(1, (dur - w.reloadTimer) / dur));
+      const isSidearm = w.activeId === 'sidearm';
+
+      if (!rl.wasReloading) {
+        rl.wasReloading = true;
+        rl.pulses.clear();
+      }
+
+      // Smooth phase envelope: cant in -> hold during mag swap -> crisp settle out
+      const easeIn = Math.min(1, t / 0.14);
+      const envIn = easeIn * easeIn * (3 - 2 * easeIn);
+      const easeOut = t > 0.82 ? Math.max(0, (1 - t) / 0.18) : 1;
+      const envOut = easeOut * easeOut * (3 - 2 * easeOut);
+      const env = envIn * envOut;
+
+      // Subtle breathing/hand work bob while inserting the fresh magazine
+      const workWave = t > 0.22 && t < 0.62 ? Math.sin(((t - 0.22) / 0.40) * Math.PI) : 0;
+
+      // Weapon-specific cant & dip target (never blocks view, shows magwell nicely)
+      const tx = isSidearm ? -0.022 * env : -0.032 * env;
+      const ty = (isSidearm ? -0.018 : -0.026) * env - 0.012 * workWave;
+      const tz = (isSidearm ? 0.014 : 0.022) * env;
+      const trx = (isSidearm ? 0.16 : 0.11) * env + 0.04 * workWave;
+      const try_ = (isSidearm ? -0.14 : -0.10) * env;
+      const trz = (isSidearm ? 0.26 : 0.21) * env;
+
+      // Discrete tactile kick impulses matched to engine reload audio milestones
+      if (w.gunKickPos && w.gunKickRot) {
+        if (t >= 0.02 && !rl.pulses.has('out')) {
+          rl.pulses.add('out');
+          w.gunKickPos.y += 0.008;
+          w.gunKickPos.z += 0.012;
+          w.gunKickRot.x += 0.06;
+          w.gunKickRot.z -= 0.14;
+        }
+        if (t >= 0.25 && !rl.pulses.has('drop')) {
+          rl.pulses.add('drop');
+          w.gunKickPos.y -= 0.018;
+          w.gunKickRot.x -= 0.085;
+          w.gunKickRot.z += 0.10;
+        }
+        if (t >= 0.56 && !rl.pulses.has('in')) {
+          rl.pulses.add('in');
+          w.gunKickPos.y += isSidearm ? 0.024 : 0.028;
+          w.gunKickPos.z -= 0.014;
+          w.gunKickRot.x += isSidearm ? 0.115 : 0.095;
+          w.gunKickRot.z -= isSidearm ? 0.11 : 0.135;
+        }
+        if (t >= 0.80 && !rl.pulses.has('bolt')) {
+          rl.pulses.add('bolt');
+          if (isSidearm) {
+            w.gunKickPos.z += 0.028;
+            w.gunKickPos.y += 0.007;
+            w.gunKickRot.x += 0.12;
+            w.gunKickRot.z -= 0.09;
+          } else {
+            w.gunKickPos.z += 0.024;
+            w.gunKickPos.y += 0.011;
+            w.gunKickRot.x += 0.08;
+            w.gunKickRot.z += 0.12;
+          }
+        }
+      }
+
+      // Apply delta-tracked offset to poseGroup so it never drifts
+      if (w.poseGroup) {
+        w.poseGroup.position.x += tx - rl.px;
+        w.poseGroup.position.y += ty - rl.py;
+        w.poseGroup.position.z += tz - rl.pz;
+        w.poseGroup.rotation.x += trx - rl.rx;
+        w.poseGroup.rotation.y += try_ - rl.ry;
+        w.poseGroup.rotation.z += trz - rl.rz;
+        rl.px = tx; rl.py = ty; rl.pz = tz;
+        rl.rx = trx; rl.ry = try_; rl.rz = trz;
+      }
+    } else if (rl.wasReloading) {
+      // Undo any residual delta cleanly when reload ends or is cancelled
+      if (w && w.poseGroup) {
+        w.poseGroup.position.x -= rl.px;
+        w.poseGroup.position.y -= rl.py;
+        w.poseGroup.position.z -= rl.pz;
+        w.poseGroup.rotation.x -= rl.rx;
+        w.poseGroup.rotation.y -= rl.ry;
+        w.poseGroup.rotation.z -= rl.rz;
+      }
+      rl.px = rl.py = rl.pz = rl.rx = rl.ry = rl.rz = 0;
+      rl.wasReloading = false;
+      rl.pulses.clear();
+    }
+
     // --- D. Tactical PEQ-15 Laser Sight ---
     if (ensureLaserMeshes(g)) {
       const showLaser = laserOn && hudVisible && w.rootPivot && w.rootPivot.visible && !w.reloading;
