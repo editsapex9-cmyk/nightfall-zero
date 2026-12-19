@@ -1,0 +1,83 @@
+name: Build Desktop Installers (Windows & macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: ''
+            artifact_name: NIGHTFALL-ZERO-macOS
+          - platform: windows-latest
+            args: ''
+            artifact_name: NIGHTFALL-ZERO-Windows
+
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Stage game files into desktop-dist (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          rm -rf desktop-dist
+          mkdir -p desktop-dist
+          cp index.html manifest.json sw.js desktop-dist/
+          cp -R assets asylum models desktop-dist/
+
+      - name: Stage game files into desktop-dist (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (Test-Path desktop-dist) { Remove-Item -Recurse -Force desktop-dist }
+          New-Item -ItemType Directory -Path desktop-dist | Out-Null
+          Copy-Item index.html, manifest.json, sw.js desktop-dist\
+          Copy-Item -Recurse assets, asylum, models desktop-dist\
+
+      - name: Generate Tauri icons
+        run: npx --yes @tauri-apps/cli@2 icon src-tauri/app-icon.png -o src-tauri/icons
+
+      - name: Build Tauri app
+        run: npx --yes @tauri-apps/cli@2 build ${{ matrix.args }}
+
+      - name: Upload macOS installer (.dmg)
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: src-tauri/target/release/bundle/dmg/*.dmg
+          if-no-files-found: warn
+
+      - name: Upload Windows installers (.exe & .msi)
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: warn
