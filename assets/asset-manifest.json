@@ -1,6 +1,6 @@
 {
   "version": "nfzero-cache-v9",
-  "totalBytes": 57420202,
+  "totalBytes": 57426518,
   "count": 94,
   "files": [
     {
@@ -65,7 +65,7 @@
     },
     {
       "url": "assets/touchControls.js",
-      "size": 8358
+      "size": 14674
     },
     {
       "url": "assets/vfx4k.js",
