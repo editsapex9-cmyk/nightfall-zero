@@ -1,6 +1,6 @@
 {
   "version": "nfzero-cache-v9",
-  "totalBytes": 57426518,
+  "totalBytes": 57435288,
   "count": 94,
   "files": [
     {
@@ -33,7 +33,7 @@
     },
     {
       "url": "assets/fa-theme.css",
-      "size": 2737
+      "size": 11507
     },
     {
       "url": "assets/fc6Objectives.js",

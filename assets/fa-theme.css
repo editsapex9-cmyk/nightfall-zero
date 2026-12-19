@@ -140,3 +140,305 @@ button, input, select, textarea,
   direction: ltr;
   text-align: right;
 }
+/* =====================================================================
+   AAA MOBILE & LANDSCAPE TACTICAL FPS LOBBY (CoD: Mobile / Delta Force style)
+   Full-bleed 3D backdrop, frosted tactical glass, angled amber CTA,
+   zero clutter & zero scrolling on landscape phones.
+   ===================================================================== */
+#menu-screen.overlay-screen {
+  background:
+    radial-gradient(circle at 22% 52%, rgba(251, 191, 36, 0.08) 0%, transparent 46%),
+    linear-gradient(270deg, rgba(5, 9, 15, 0.90) 0%, rgba(5, 9, 15, 0.62) 52%, rgba(5, 9, 15, 0.24) 100%) !important;
+  backdrop-filter: blur(2.5px) !important;
+  -webkit-backdrop-filter: blur(2.5px) !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding: 18px 24px !important;
+}
+
+#menu-screen .terminal-card {
+  max-width: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 6px 4px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    "top top"
+    "title modes"
+    "sub modes"
+    "selectors modes"
+    "footer footer";
+  gap: 10px 26px !important;
+  align-content: start;
+  overflow-y: auto;
+}
+
+#menu-screen .terminal-top {
+  grid-area: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 2px !important;
+  font-size: 11px !important;
+  color: #cbd5e1 !important;
+}
+
+#menu-screen .status-chip {
+  background: rgba(15, 23, 36, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 10px !important;
+}
+
+#menu-screen .status-chip.ok {
+  color: #42e88a !important;
+  border-color: rgba(66, 232, 138, 0.45) !important;
+  background: rgba(16, 48, 34, 0.55) !important;
+}
+
+#menu-screen .game-title {
+  grid-area: title;
+  font-size: clamp(32px, 5vw, 54px) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  margin: 4px 0 0 !important;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.28) !important;
+}
+
+#menu-screen .game-title .accent {
+  color: #fbbf24 !important;
+}
+
+#menu-screen .game-subtitle {
+  grid-area: sub;
+  max-width: 520px;
+  font-size: 12.5px !important;
+  color: rgba(226, 232, 240, 0.84) !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+#menu-screen .env-selector {
+  background: rgba(10, 16, 26, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px !important;
+  padding: 9px 12px !important;
+  margin-top: 8px !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+}
+
+#menu-screen .env-label {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #94a3b8 !important;
+}
+
+#menu-screen .env-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important;
+  gap: 6px !important;
+  justify-content: stretch !important;
+}
+
+#menu-screen .env-btn,
+#menu-screen .loadout-btn {
+  border-radius: 7px !important;
+  padding: 8px 10px !important;
+  font-size: 11px !important;
+  text-align: center !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+
+#menu-screen .env-btn.active {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.14)) !important;
+  border-color: #fbbf24 !important;
+  color: #fde68a !important;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.28) !important;
+}
+
+#menu-screen .loadout-btn.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.12)) !important;
+  border-color: #38bdf8 !important;
+  color: #bae6fd !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.26) !important;
+}
+
+#menu-screen .mode-grid {
+  grid-area: modes;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+}
+
+#menu-screen .mode-btn {
+  position: relative;
+  border-radius: 10px !important;
+  padding: 16px 18px !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(145deg, rgba(14, 22, 34, 0.80) 0%, rgba(8, 13, 21, 0.72) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 32px rgba(0, 0, 0, 0.45);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+
+#menu-screen .mode-btn.primary {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.94) 0%, rgba(217, 119, 6, 0.92) 100%) !important;
+  border: 1px solid #fde68a !important;
+  color: #0b0f14 !important;
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+#menu-screen .mode-btn.primary .mode-title {
+  color: #0b0f14 !important;
+  font-size: 21px !important;
+}
+
+#menu-screen .mode-btn.primary .mode-desc {
+  color: rgba(11, 15, 20, 0.82) !important;
+  font-weight: 500;
+}
+
+#menu-screen .mode-btn.primary .mode-cta {
+  color: #0b0f14 !important;
+  background: rgba(255, 255, 255, 0.28);
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin-top: 10px !important;
+}
+
+#menu-screen .mode-btn:not(.primary):hover,
+#menu-screen .mode-btn:not(.primary):active {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.24) !important;
+}
+
+#menu-screen .mode-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+#menu-screen .mode-desc {
+  font-size: 11.5px !important;
+  margin-top: 5px !important;
+}
+
+#menu-screen .controls-strip {
+  grid-column: 1 / -1;
+  background: rgba(6, 10, 16, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 8px !important;
+  margin-top: 2px !important;
+}
+
+#menu-screen #auto-tune-badge {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  font-size: 10.5px !important;
+  opacity: 0.82 !important;
+}
+
+#menu-screen .menu-footer {
+  grid-area: footer;
+  margin-top: 2px !important;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  justify-content: flex-start !important;
+}
+
+#menu-screen .btn-secondary {
+  background: rgba(15, 23, 36, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 8px !important;
+}
+
+/* Mobile & Landscape Phone Layout: hide desktop keyboard guide, compact fit */
+@media (pointer: coarse), (max-height: 540px), (max-width: 960px) {
+  #menu-screen.overlay-screen {
+    padding: 10px 16px !important;
+  }
+  #menu-screen .terminal-card {
+    gap: 6px 16px !important;
+    padding: 2px !important;
+    grid-template-columns: minmax(0, 1.12fr) minmax(230px, 0.88fr);
+  }
+  #menu-screen .controls-strip {
+    display: none !important;
+  }
+  #menu-screen .game-title {
+    font-size: clamp(26px, 4.4vw, 36px) !important;
+    margin-top: 0 !important;
+  }
+  #menu-screen .game-subtitle {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  #menu-screen .env-selector {
+    padding: 7px 10px !important;
+    margin-top: 4px !important;
+    gap: 5px !important;
+  }
+  #menu-screen .env-btn,
+  #menu-screen .loadout-btn {
+    padding: 6px 7px !important;
+    font-size: 10px !important;
+  }
+  #menu-screen .mode-btn {
+    padding: 12px 14px !important;
+  }
+  #menu-screen .mode-btn.primary .mode-title {
+    font-size: 17px !important;
+  }
+  #menu-screen .mode-title {
+    font-size: 15px !important;
+  }
+  #menu-screen .mode-desc {
+    font-size: 10.5px !important;
+    line-height: 1.4 !important;
+  }
+  #menu-screen .mode-cta {
+    margin-top: 7px !important;
+    font-size: 10.5px !important;
+  }
+  #menu-screen .btn-secondary {
+    padding: 7px 12px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Portrait phone fallback */
+@media (max-width: 640px) and (orientation: portrait) {
+  #menu-screen .terminal-card {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "top"
+      "title"
+      "sub"
+      "modes"
+      "selectors"
+      "footer" !important;
+  }
+}
+
