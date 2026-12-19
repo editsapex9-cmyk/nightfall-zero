@@ -168,6 +168,41 @@
     optimizeBloomRes();
     window.addEventListener('resize', () => setTimeout(optimizeBloomRes, 60));
 
+    // Silence harsh looping white-noise hiss (wind/rain/60Hz hum) & periodic bodycam beep
+    if (g.sound) {
+      const s = g.sound;
+      const tameAmbience = () => {
+        if (!s.ctx) return;
+        const now = s.ctx.currentTime;
+        try {
+          if (s.windGain) s.windGain.gain.setTargetAtTime(0.012, now, 0.08);
+          if (s.rainOutGain) s.rainOutGain.gain.setTargetAtTime(0.008, now, 0.08);
+          if (s.rainInGain) s.rainInGain.gain.setTargetAtTime(0.01, now, 0.08);
+          if (s.humGain) s.humGain.gain.setTargetAtTime(0, now, 0.05);
+        } catch {}
+      };
+      tameAmbience();
+      if (typeof s.setEnvironment === 'function' && !s._envTamed) {
+        s._envTamed = true;
+        const origSetEnv = s.setEnvironment.bind(s);
+        s.setEnvironment = function (indoor, exposed) {
+          origSetEnv(indoor, exposed);
+          tameAmbience();
+        };
+      }
+      if (typeof s.playBodycamBeep === 'function' && !s._beepMuted) {
+        s._beepMuted = true;
+        const origBeep = s.playBodycamBeep.bind(s);
+        s.playBodycamBeep = function (type) {
+          if (type === 'sentinel') return;
+          return origBeep(type);
+        };
+      }
+      if (s.masterGain && s.ctx && s.masterVolume > 0.65) {
+        s.masterGain.gain.setTargetAtTime(0.65, s.ctx.currentTime, 0.05);
+      }
+    }
+
     // Keybind [L] for Tactical Laser
     document.addEventListener('keydown', (e) => {
       if (e.code === 'KeyL' && !e.repeat) {
