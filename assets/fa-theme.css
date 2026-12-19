@@ -145,7 +145,7 @@ button, input, select, textarea,
    Full-bleed 3D backdrop, frosted tactical glass, angled amber CTA,
    zero clutter & zero scrolling on landscape phones.
    ===================================================================== */
-#menu-screen.overlay-screen {
+#menu-screen.overlay-screen:not(.hidden) {
   background:
     radial-gradient(circle at 22% 52%, rgba(251, 191, 36, 0.08) 0%, transparent 46%),
     linear-gradient(270deg, rgba(5, 9, 15, 0.90) 0%, rgba(5, 9, 15, 0.62) 52%, rgba(5, 9, 15, 0.24) 100%) !important;
@@ -376,7 +376,7 @@ button, input, select, textarea,
 
 /* Mobile & Landscape Phone Layout: hide desktop keyboard guide, compact fit */
 @media (pointer: coarse), (max-height: 540px), (max-width: 960px) {
-  #menu-screen.overlay-screen {
+  #menu-screen.overlay-screen:not(.hidden) {
     padding: 10px 16px !important;
   }
   #menu-screen .terminal-card {
@@ -443,7 +443,7 @@ button, input, select, textarea,
 }
 
 /* === EXACT REFERENCE MENU (Inspired by عملیات آخر) & ULTRA-CLEAN MOBILE HUD (v11) === */
-#menu-screen.overlay-screen {
+#menu-screen.overlay-screen:not(.hidden) {
   background: linear-gradient(
     90deg,
     rgba(6, 12, 20, 0.88) 0%,
@@ -600,7 +600,7 @@ button, input, select, textarea,
 
 /* === ZERO-CLUTTER MOBILE GAMEPLAY HUD === */
 @media (pointer: coarse), (max-width: 960px), (max-height: 560px) {
-  #menu-screen.overlay-screen {
+  #menu-screen.overlay-screen:not(.hidden) {
     padding: 14px 24px !important;
   }
   #menu-screen .terminal-card {
@@ -743,3 +743,8 @@ button, input, select, textarea,
   .mode-pill { display: none !important; }
 }
 
+#menu-screen.hidden,
+.overlay-screen.hidden,
+.hidden {
+  display: none !important;
+}
