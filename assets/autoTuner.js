@@ -41,19 +41,19 @@
     anisotropy = 2;
   } else if (isHighEnd && cores >= 8 && ram >= 8) {
     profile = 'ULTRA';
-    pixelRatio = Math.min(dpr, 1.5);
+    pixelRatio = Math.min(dpr, 1.25);
     shadows = false;
     bloom = true;
     anisotropy = 8;
   } else if (isMidAppleOrDiscrete && cores >= 6) {
     profile = 'HIGH';
-    pixelRatio = Math.min(dpr, 1.35);
+    pixelRatio = Math.min(dpr, 1.15);
     shadows = false;
     bloom = true;
     anisotropy = 8;
   } else {
     profile = 'BALANCED';
-    pixelRatio = 1.15;
+    pixelRatio = 1.0;
     shadows = false;
     bloom = true;
     anisotropy = 4;

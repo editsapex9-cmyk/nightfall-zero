@@ -142,6 +142,32 @@
       });
     }
 
+    // Apply initial bloom setting (engine constructor omits this.bloomPass.enabled = this.settings.bloom)
+    if (g.bloomPass) {
+      const wantBloom = g.settings && typeof g.settings.bloom === 'boolean'
+        ? g.settings.bloom
+        : (window.__AUTO_TUNE__ ? !!window.__AUTO_TUNE__.bloom : true);
+      g.bloomPass.enabled = wantBloom;
+      if (g.settings) g.settings.bloom = wantBloom;
+    }
+
+    // Optimize UnrealBloomPass to half-resolution (blur pass: zero visible loss, ~4x faster)
+    function optimizeBloomRes() {
+      if (!g.bloomPass || !g.container) return;
+      const bw = Math.max(1, Math.floor((g.container.clientWidth || window.innerWidth) * 0.5));
+      const bh = Math.max(1, Math.floor((g.container.clientHeight || window.innerHeight) * 0.5));
+      try {
+        if (g.bloomPass.resolution && typeof g.bloomPass.resolution.set === 'function') {
+          g.bloomPass.resolution.set(bw, bh);
+        }
+        if (typeof g.bloomPass.setSize === 'function') {
+          g.bloomPass.setSize(bw, bh);
+        }
+      } catch {}
+    }
+    optimizeBloomRes();
+    window.addEventListener('resize', () => setTimeout(optimizeBloomRes, 60));
+
     // Keybind [L] for Tactical Laser
     document.addEventListener('keydown', (e) => {
       if (e.code === 'KeyL' && !e.repeat) {
@@ -155,6 +181,10 @@
     updateLaserHud();
   }
 
+  let hudElCache = null;
+  let xhairElCache = null;
+  let xhairToggleCache = null;
+
   function updateLights(dt, nowSec) {
     const g = window.__GAME__;
     if (!g) return;
@@ -163,7 +193,8 @@
 
     const w = g.weapons;
     const p = g.player;
-    const hudVisible = !document.getElementById('hud')?.classList.contains('hidden');
+    if (!hudElCache) hudElCache = document.getElementById('hud');
+    const hudVisible = !(hudElCache && hudElCache.classList.contains('hidden'));
 
     // --- 0. Viewmodel Visibility Watchdog ---
     if (hudVisible && w) {
@@ -259,8 +290,10 @@
     }
 
     // --- E. Tactical Hipfire Crosshair (visible in hipfire, fades out in ADS) ---
-    const xhairEl = document.getElementById('center-dot');
-    const xhairToggle = document.getElementById('set-crosshair');
+    if (!xhairElCache) xhairElCache = document.getElementById('center-dot');
+    if (!xhairToggleCache) xhairToggleCache = document.getElementById('set-crosshair');
+    const xhairEl = xhairElCache;
+    const xhairToggle = xhairToggleCache;
     if (xhairEl) {
       const enabled = xhairToggle ? xhairToggle.checked : true;
       const showXhair = hudVisible && enabled;

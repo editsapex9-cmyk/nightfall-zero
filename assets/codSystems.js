@@ -152,6 +152,8 @@
 
     // Main UI + Minimap + Slide Loop
     let prevTime = performance.now();
+    let minimapAccum = 0;
+    const hudEl = document.getElementById('hud');
     function tick(now) {
       requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - prevTime) / 1000);
@@ -161,6 +163,7 @@
       if (plateCooldown > 0) plateCooldown = Math.max(0, plateCooldown - dt);
 
       const g = window.__GAME__;
+      const hudHidden = !hudEl || hudEl.classList.contains('hidden');
       if (g && g.player && slideTimer > 0) {
         slideTimer = Math.max(0, slideTimer - dt);
         const progress = slideTimer / 0.48;
@@ -177,6 +180,9 @@
         }
       }
 
+      // Skip HUD & minimap canvas work while menu/pause is open
+      if (hudHidden) return;
+
       // Update Killstreak HUD Pills
       if (uavPill) {
         uavPill.classList.toggle('ready', uavReady);
@@ -191,8 +197,10 @@
         platePill.classList.toggle('ready', g.player.armor < 99);
       }
 
-      // Render Live Tactical Minimap Radar
-      if (mctx && g && g.player) {
+      // Throttle Live Tactical Minimap Radar to ~15 FPS (much lighter on CPU)
+      minimapAccum += dt;
+      if (mctx && g && g.player && minimapAccum >= 0.066) {
+        minimapAccum = 0;
         const W = 136;
         const H = 136;
         const cx = W / 2;
