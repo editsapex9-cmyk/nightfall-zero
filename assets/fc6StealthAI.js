@@ -61,7 +61,7 @@
     pts.textContent = '+50';
     const lbl = document.createElement('span');
     lbl.className = 'cod-lbl';
-    lbl.textContent = isHeadshot ? 'GHOST HEADSHOT' : 'STEALTH KILL';
+    lbl.textContent = isHeadshot ? 'هدشات مخفیانه' : 'حذف مخفیانه';
     item.append(pts, lbl);
     pop.appendChild(item);
     setTimeout(() => item.remove(), 1650);
@@ -87,7 +87,7 @@
     const pct = anyCombat ? 1 : Math.min(1, Math.max(0, maxAw));
     const warn = pct >= 0.45 && pct < 0.99 && !anyCombat;
     const danger = anyCombat || pct >= 0.99;
-    const lbl = anyCombat ? '' : pct >= 0.72 ? 'SPOTTING!' : pct >= 0.32 ? 'SUSPICIOUS' : '';
+    const lbl = anyCombat ? '' : pct >= 0.72 ? 'دیده شدید!' : pct >= 0.32 ? 'مشکوک' : '';
 
     if (!lastVisible) {
       lastVisible = true;
@@ -255,7 +255,7 @@
                 }
                 if (now - lastBodyAlertTime > 6) {
                   lastBodyAlertTime = now;
-                  pushRadio('[INTEL]: HOSTILE DISCOVERED A FALLEN COMRADE — STAY HIDDEN!');
+                  pushRadio('[گزارش]: دشمن یکی از نیروهای کشته‌شده را پیدا کرد — پنهان بمانید!');
                   if (em.sound && em.sound.playRadioChirp) em.sound.playRadioChirp('enemy', tmpEye);
                 }
                 break;

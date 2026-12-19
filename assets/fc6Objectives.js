@@ -20,33 +20,34 @@
     let lastWave = '';
 
     function updateObjectives() {
-      const waveTxt = (waveEl?.textContent || 'WAVE 01').trim();
+      const waveRaw = (waveEl?.textContent || 'WAVE 01').trim();
+      const waveNum = (waveRaw.match(/\d+/) || ['01'])[0];
       const contactsMatch = (contactsEl?.textContent || '').match(/\d+/);
       const killsMatch = (killsEl?.textContent || '').match(/\d+/);
       const remaining = contactsMatch ? parseInt(contactsMatch[0], 10) : 0;
       const kills = killsMatch ? parseInt(killsMatch[0], 10) : 0;
 
-      if (waveTxt !== lastWave) {
-        lastWave = waveTxt;
+      if (waveRaw !== lastWave) {
+        lastWave = waveRaw;
         box.classList.remove('fc6-pulse');
         void box.offsetWidth;
         box.classList.add('fc6-pulse');
       }
 
-      if (titleEl) {
-        titleEl.textContent = `OP: NIGHTFALL // ${waveTxt}`;
+      if (titleEl && !titleEl.dataset.campaignLock) {
+        titleEl.textContent = `عملیات: سقوط شب // موج ${waveNum}`;
       }
 
       // Primary Objective: Eliminate Hostiles
       if (obj1Text && obj1Prog && obj1Row) {
         if (remaining === 0 && kills > 0) {
           obj1Row.classList.add('done');
-          obj1Text.textContent = 'SECTOR HOSTILES NEUTRALIZED';
-          obj1Prog.textContent = 'DONE';
+          obj1Text.textContent = 'نیروهای سندیکا پاکسازی شدند';
+          obj1Prog.textContent = 'تکمیل';
         } else {
           obj1Row.classList.remove('done');
-          obj1Text.textContent = 'ELIMINATE SYNDICATE FORCES';
-          obj1Prog.textContent = `${remaining} LEFT`;
+          obj1Text.textContent = 'پاکسازی نیروهای سندیکا';
+          obj1Prog.textContent = `${remaining} باقی‌مانده`;
         }
       }
 
@@ -56,25 +57,25 @@
         if (isHidden) {
           obj2Row.classList.remove('alert');
           obj2Row.classList.add('stealth-ok');
-          obj2Text.textContent = 'MAINTAIN STEALTH COVER';
+          obj2Text.textContent = 'حفظ پوشش مخفی‌کاری';
         } else {
           obj2Row.classList.remove('stealth-ok');
           obj2Row.classList.add('alert');
-          obj2Text.textContent = 'ENGAGE & CLEAR THREATS';
+          obj2Text.textContent = 'درگیر شوید و تهدیدها را پاکسازی کنید';
         }
       }
 
-      // Tertiary Objective: Wave / Killstreak Milestone
+      // Tertiary Objective: Killstreak Milestone
       if (obj3Text && obj3Row) {
         if (kills >= 5) {
           obj3Row.classList.add('done');
-          obj3Text.textContent = 'AIRSTRIKE AUTHORIZED [6]';
+          obj3Text.textContent = 'حمله هوایی آماده است [6]';
         } else if (kills >= 3) {
           obj3Row.classList.remove('done');
-          obj3Text.textContent = `UAV READY [5] (${kills}/5 FOR STRIKE)`;
+          obj3Text.textContent = `پهپاد آماده [5] (${kills}/5 تا حمله)`;
         } else {
           obj3Row.classList.remove('done');
-          obj3Text.textContent = `REACH 3 KILLS FOR UAV (${kills}/3)`;
+          obj3Text.textContent = `۳ حذف برای پهپاد (${kills}/3)`;
         }
       }
     }

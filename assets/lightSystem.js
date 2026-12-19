@@ -473,6 +473,32 @@
             }
           });
         }
+        // Balanced exposure & ambient visibility lift so dark indoor/night maps remain readable
+        const mapTag = String(
+          (g.map && (g.map.id || g.map.name || g.map.key)) || g.selectedMap || g.mapId || ''
+        ).toLowerCase();
+        const isDayMap = !!(
+          g.daylight ||
+          g.timeOfDay === 'day' ||
+          mapTag.includes('day')
+        );
+        const targetExposure = isDayMap ? 1.16 : 1.48;
+        if (g.renderer) {
+          g.renderer.toneMappingExposure = targetExposure;
+          smoothExposure = targetExposure;
+        }
+        if (g.scene) {
+          g.scene.traverse((obj) => {
+            if (!obj || obj._nfzLifted) return;
+            if (obj.isHemisphereLight || obj.isAmbientLight) {
+              const base = typeof obj.intensity === 'number' ? obj.intensity : 0.4;
+              const minFloor = isDayMap ? base : (obj.isHemisphereLight ? 0.85 : 0.65);
+              obj.intensity = Math.max(minFloor, base * (isDayMap ? 1.05 : 1.45));
+              obj._nfzLifted = true;
+            }
+          });
+        }
+
         // Defer shader pre-compile and skip synchronous full-scene compile on weak GPUs
         if (!isPerf && g.renderer && g.scene && g.camera && typeof g.renderer.compile === 'function') {
           requestAnimationFrame(() => {

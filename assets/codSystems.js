@@ -187,11 +187,11 @@
       if (uavPill) {
         uavPill.classList.toggle('ready', uavReady);
         uavPill.classList.toggle('active', uavTimer > 0);
-        uavPill.textContent = uavTimer > 0 ? `UAV ${Math.ceil(uavTimer)}s` : uavReady ? '[5] UAV READY' : `UAV ${Math.min(3, streakKills)}/3`;
+        uavPill.textContent = uavTimer > 0 ? `پهپاد ${Math.ceil(uavTimer)}ث` : uavReady ? '[5] پهپاد آماده' : `پهپاد ${Math.min(3, streakKills)}/3`;
       }
       if (strikePill) {
         strikePill.classList.toggle('ready', strikeReady);
-        strikePill.textContent = strikeReady ? '[6] STRIKE READY' : `STRIKE ${Math.min(5, streakKills)}/5`;
+        strikePill.textContent = strikeReady ? '[6] حمله آماده' : `حمله ${Math.min(5, streakKills)}/5`;
       }
       if (platePill && g && g.player) {
         platePill.classList.toggle('ready', g.player.armor < 99);

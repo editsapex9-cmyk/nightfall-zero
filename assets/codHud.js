@@ -26,12 +26,12 @@
 
       const pts = isHeadshot ? 150 : 100;
       totalScore += pts;
-      if (scoreTotalEl) scoreTotalEl.textContent = `SCORE: ${totalScore}`;
+      if (scoreTotalEl) scoreTotalEl.textContent = `امتیاز: ${totalScore}`;
 
-      let label = isHeadshot ? 'HEADSHOT' : 'ELIMINATED';
-      if (streakCount === 2) label = 'DOUBLE KILL';
-      else if (streakCount === 3) label = 'TRIPLE KILL';
-      else if (streakCount >= 4) label = `STREAK x${streakCount}`;
+      let label = isHeadshot ? 'هدشات' : 'حذف شد';
+      if (streakCount === 2) label = 'دوبل کیل';
+      else if (streakCount === 3) label = 'تریپل کیل';
+      else if (streakCount >= 4) label = `پیاپی x${streakCount}`;
 
       // Center CoD Score Popup (safe DOM creation, no innerHTML)
       const item = document.createElement('div');
@@ -51,13 +51,13 @@
       kf.className = 'cod-kf-row';
       const sYou = document.createElement('span');
       sYou.className = 'kf-you';
-      sYou.textContent = 'UNIT-07';
+      sYou.textContent = 'واحد ۰۷';
       const sWpn = document.createElement('span');
       sWpn.className = 'kf-wpn';
       sWpn.textContent = `[${wName}${isHeadshot ? ' ⌖' : ''}]`;
       const sFoe = document.createElement('span');
       sFoe.className = 'kf-foe';
-      sFoe.textContent = 'SYNDICATE';
+      sFoe.textContent = 'سندیکا';
       kf.append(sYou, document.createTextNode(' '), sWpn, document.createTextNode(' '), sFoe);
       killfeed.prepend(kf);
       while (killfeed.children.length > 4) {
@@ -74,7 +74,7 @@
       if (val === 0 && lastKills > 0) {
         totalScore = 0;
         streakCount = 0;
-        if (scoreTotalEl) scoreTotalEl.textContent = 'SCORE: 0';
+        if (scoreTotalEl) scoreTotalEl.textContent = 'امتیاز: 0';
         killfeed.innerHTML = '';
       } else if (val > lastKills) {
         const hm = document.getElementById('hit-marker');
