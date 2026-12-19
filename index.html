@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.peerjs.com wss://*.peerjs.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
     <link rel="manifest" href="./manifest.json" />
-    <title>NIGHTFALL // ZERO — Tactical FPS</title>
+    <title>سقوط شب // صفر — شوتر تاکتیکی</title>
     <script src="./assets/autoTuner.js"></script>
     <script src="./assets/preloader.js"></script>
     <script src="./assets/codHud.js"></script>
@@ -21,6 +21,7 @@
     <script src="./assets/campaignSystem.js"></script>
     <script type="module" crossorigin src="./assets/index-BkrlARXL.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BczVqbWh.css">
+    <link rel="stylesheet" href="./assets/fa-theme.css">
   </head>
   <body>
     <div id="app">
@@ -45,25 +46,25 @@
         <!-- Live Tactical Minimap Radar -->
         <div class="cod-minimap-wrap">
           <canvas id="cod-minimap" width="136" height="136"></canvas>
-          <div class="cod-minimap-label">TAC-RADAR</div>
+          <div class="cod-minimap-label">رادار تاکتیکی</div>
         </div>
 
         <!-- Top Left: Zone, Compass & Sector Status -->
         <div class="osd-panel top-left">
           <div class="osd-row">
-            <span class="badge-live">SPEC-OPS</span>
-            <span id="hud-zone" class="osd-zone">COURTYARD // INSERTION</span>
+            <span class="badge-live">عملیات ویژه</span>
+            <span id="hud-zone" class="osd-zone">حیاط // نقطه ورود</span>
           </div>
           <div class="osd-row sub">
             <span id="hud-compass" class="osd-compass">N 000°</span>
             <span class="sep">|</span>
-            <span id="hud-wave">WAVE 01</span>
+            <span id="hud-wave">موج ۰۱</span>
             <span class="sep">|</span>
             <span id="hud-contacts">HOSTILES: 06</span>
             <span class="sep">|</span>
             <span id="hud-kills">KIA: 00</span>
             <span class="sep">|</span>
-            <span id="cod-total-score" style="color:#fbbf24;font-weight:700;">SCORE: 0</span>
+            <span id="cod-total-score" style="color:#fbbf24;font-weight:700;">امتیاز: 0</span>
           </div>
         </div>
 
@@ -71,25 +72,25 @@
         <div id="fc6-objective-tracker" class="fc6-tracker">
           <div class="fc6-header">
             <span class="fc6-header-dot"></span>
-            <span id="fc6-op-title">OP: NIGHTFALL // WAVE 01</span>
+            <span id="fc6-op-title">عملیات: سقوط شب // موج ۰۱</span>
           </div>
           <div id="fc6-obj-1" class="fc6-obj">
             <div class="fc6-obj-left">
               <span class="fc6-diamond">◆</span>
-              <span id="fc6-obj-1-text">ELIMINATE SYNDICATE FORCES</span>
+              <span id="fc6-obj-1-text">پاکسازی نیروهای سندیکا</span>
             </div>
             <span id="fc6-obj-1-prog" class="fc6-prog">6 LEFT</span>
           </div>
           <div id="fc6-obj-2" class="fc6-obj stealth-ok">
             <div class="fc6-obj-left">
               <span class="fc6-diamond">◆</span>
-              <span id="fc6-obj-2-text">MAINTAIN STEALTH COVER</span>
+              <span id="fc6-obj-2-text">حفظ پوشش مخفی‌کاری</span>
             </div>
           </div>
           <div id="fc6-obj-3" class="fc6-obj">
             <div class="fc6-obj-left">
               <span class="fc6-diamond">◆</span>
-              <span id="fc6-obj-3-text">REACH 3 KILLS FOR UAV (0/3)</span>
+              <span id="fc6-obj-3-text">۳ حذف برای پهپاد (0/3)</span>
             </div>
           </div>
         </div>
@@ -132,27 +133,27 @@
             <span class="sep">|</span>
             <span id="hud-stance">STAND // CTR</span>
           </div>
-          <div id="hud-stealth" class="stealth-pill hidden-mode">STEALTH // HIDDEN</div>
+          <div id="hud-stealth" class="stealth-pill hidden-mode">مخفی‌کاری // پنهان</div>
           <div class="bar-group">
-            <div class="bar-label"><span>VITALS</span><span id="hud-hp-num">100%</span></div>
+            <div class="bar-label"><span>سلامتی</span><span id="hud-hp-num">100%</span></div>
             <div class="bar-track"><div id="hud-hp-bar" class="bar-fill hp"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-label"><span>BALLISTIC PLATE</span><span id="hud-armor-num">100%</span></div>
+            <div class="bar-label"><span>جلیقه ضدگلوله</span><span id="hud-armor-num">100%</span></div>
             <div class="bar-track"><div id="hud-armor-bar" class="bar-fill armor"></div></div>
           </div>
         </div>
 
         <!-- CoD Killstreaks & Manual Armor Plate -->
         <div class="cod-killstreak-bar">
-          <div id="ks-plate" class="ks-pill">[4] ARMOR PLATE</div>
-          <div id="ks-uav" class="ks-pill">UAV 0/3</div>
-          <div id="ks-strike" class="ks-pill">STRIKE 0/5</div>
+          <div id="ks-plate" class="ks-pill">[4] جلیقه</div>
+          <div id="ks-uav" class="ks-pill">پهپاد 0/3</div>
+          <div id="ks-strike" class="ks-pill">حمله 0/5</div>
         </div>
 
         <!-- Bottom Right: Weapon & Reload Telemetry -->
         <div class="osd-panel bottom-right">
-          <div id="hud-reload-banner" class="reload-banner hidden">RELOADING // MAG</div>
+          <div id="hud-reload-banner" class="reload-banner hidden">در حال خشاب‌گذاری</div>
           <div class="weapon-header">
             <span id="hud-weapon-name">GLOCK 17 GEN5</span>
             <span id="hud-weapon-cal" class="dim">9x19mm PARABELLUM</span>
@@ -164,11 +165,11 @@
           </div>
           <div class="gear-row">
             <span id="hud-mags">MAGS [5]</span>
-            <span id="hud-light" class="gear-pill on">[F] LIGHT</span>
-            <span id="hud-laser" class="gear-pill">[L] LASER</span>
-            <span id="hud-nvg" class="gear-pill">[N] NVG</span>
-            <span id="hud-fb" class="gear-pill on">[G] STUN x2</span>
-            <span id="hud-smoke" class="gear-pill on">[X] SMOKE x2</span>
+            <span id="hud-light" class="gear-pill on">[F] چراغ</span>
+            <span id="hud-laser" class="gear-pill">[L] لیزر</span>
+            <span id="hud-nvg" class="gear-pill">[N] دید شب</span>
+            <span id="hud-fb" class="gear-pill on">[G] صوتی x2</span>
+            <span id="hud-smoke" class="gear-pill on">[X] دودزا x2</span>
           </div>
         </div>
       </div>
@@ -179,75 +180,75 @@
           <div class="terminal-top" style="justify-content:space-between;">
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="rec-dot"></span>
-              <span>OPERATION NIGHTFALL // BLACKSITE-09 CONTAINMENT</span>
+              <span>عملیات سقوط شب // پایگاه سیاه ۰۹</span>
             </div>
             <div class="menu-status-chips">
               <span class="status-chip">AXON-TAC4</span>
-              <span class="status-chip ok">LINK SECURE</span>
+              <span class="status-chip ok">ارتباط امن</span>
             </div>
           </div>
-          <h1 class="game-title">NIGHTFALL <span class="accent">// ZERO</span></h1>
+          <h1 class="game-title">سقوط شب <span class="accent">// صفر</span></h1>
           <p class="game-subtitle">
-            Syndicate hostiles seized Sub-Level 09. Infiltrate under blackout conditions, eliminate armed sentries, and secure the wing.
+            نیروهای سندیکا طبقه منفی ۹ پایگاه سیاه را تصرف کرده‌اند. در خاموشی مطلق نفوذ کنید، نگهبانان مسلح را حذف کنید و بخش را پاکسازی نمایید.
           </p>
 
           <div class="env-selector">
-            <span class="env-label">INFILTRATION SECTOR:</span>
+            <span class="env-label">منطقه نفوذ:</span>
             <div class="env-buttons">
-              <button id="btn-env-corridor" class="env-btn active" type="button">SUB-LEVEL 09 // STEALTH</button>
-              <button id="btn-env-night" class="env-btn" type="button">OUTER YARD // BLACKOUT</button>
-              <button id="btn-env-day" class="env-btn" type="button">OUTER YARD // DAWN</button>
+              <button id="btn-env-corridor" class="env-btn active" type="button">طبقه منفی ۹ // مخفی‌کاری</button>
+              <button id="btn-env-night" class="env-btn" type="button">حیاط بیرونی // خاموشی</button>
+              <button id="btn-env-day" class="env-btn" type="button">حیاط بیرونی // سپیده‌دم</button>
             </div>
           </div>
 
           <div class="env-selector" style="margin-top:10px;">
-            <span class="env-label">PRIMARY LOADOUT:</span>
+            <span class="env-label">سلاح اصلی:</span>
             <div class="env-buttons">
-              <button class="loadout-btn active" data-weapon="mk18" type="button">MK18 MOD-1 // SUPPRESSED</button>
-              <button class="loadout-btn" data-weapon="carbine" type="button">AKM 7.62 // TACTICAL</button>
-              <button class="loadout-btn" data-weapon="sidearm" type="button">GLOCK 17 // CQB</button>
+              <button class="loadout-btn active" data-weapon="mk18" type="button">MK18 MOD-1 // صداخفه‌کن</button>
+              <button class="loadout-btn" data-weapon="carbine" type="button">AKM 7.62 // تاکتیکی</button>
+              <button class="loadout-btn" data-weapon="sidearm" type="button">GLOCK 17 // نزدیک</button>
             </div>
           </div>
 
           <div class="mode-grid">
             <button id="btn-play-raid" class="mode-btn primary">
-              <div class="mode-title">NIGHTFALL: STEALTH BREACH</div>
+              <div class="mode-title">سقوط شب: نفوذ مخفیانه</div>
               <div class="mode-desc">
-                Infiltrate silently, neutralize patrolling syndicate guards with suppressed fire, and hold against breach teams.
+                بی‌صدا وارد شوید، گشت‌های سندیکا را با سلاح صداخفه‌کن از پا درآورید و در برابر تیم‌های پشتیبانی مقاومت کنید.
               </div>
-              <div class="mode-cta">DEPLOY SPEC-OPS ▸</div>
+              <div class="mode-cta">اعزام عملیات ویژه ◀</div>
             </button>
 
             <button id="btn-play-sweep" class="mode-btn">
-              <div class="mode-title">BLACKSITE: TOTAL SWEEP</div>
+              <div class="mode-title">پایگاه سیاه: پاکسازی کامل</div>
               <div class="mode-desc">
-                Sweep every ward, security office, and corridor to eliminate all entrenched syndicate hostiles.
+                تمام بخش‌ها، اتاق امنیت و راهروها را پاکسازی کنید و تمام نیروهای مستقر سندیکا را از بین ببرید.
               </div>
-              <div class="mode-cta">EXECUTE SWEEP ▸</div>
+              <div class="mode-cta">شروع پاکسازی ◀</div>
             </button>
           </div>
 
           <div class="controls-strip">
-            <div><kbd>WASD</kbd> Move</div>
-            <div><kbd>SHIFT</kbd> Sprint</div>
-            <div><kbd>C</kbd> Crouch</div>
-            <div><kbd>Q/E</kbd> Lean</div>
-            <div><kbd>LMB</kbd> Fire</div>
-            <div><kbd>RMB</kbd> Aim (ADS)</div>
-            <div><kbd>R</kbd> Reload</div>
-            <div><kbd>F</kbd> Flashlight</div>
-            <div><kbd>L</kbd> Laser</div>
-            <div><kbd>N</kbd> Night Vision</div>
-            <div><kbd>G</kbd> Flashbang</div>
-            <div><kbd>X</kbd> Smoke</div>
-            <div><kbd>V</kbd> Fire Mode</div>
-            <div><kbd>T</kbd> Inspect</div>
-            <div><kbd>1/2/3</kbd> Glock/MK18/AKM</div>
+            <div><kbd>WASD</kbd> حرکت</div>
+            <div><kbd>SHIFT</kbd> دویدن</div>
+            <div><kbd>C</kbd> نشستن</div>
+            <div><kbd>Q/E</kbd> خم‌شدن</div>
+            <div><kbd>LMB</kbd> شلیک</div>
+            <div><kbd>RMB</kbd> نشونه‌گیری</div>
+            <div><kbd>R</kbd> خشاب</div>
+            <div><kbd>F</kbd> چراغ‌قوه</div>
+            <div><kbd>L</kbd> لیزر</div>
+            <div><kbd>N</kbd> دید شب</div>
+            <div><kbd>G</kbd> صوتی</div>
+            <div><kbd>X</kbd> دودزا</div>
+            <div><kbd>V</kbd> حالت آتش</div>
+            <div><kbd>T</kbd> بررسی سلاح</div>
+            <div><kbd>1/2/3</kbd> تعویض سلاح</div>
           </div>
 
-          <div id="auto-tune-badge" style="margin:10px 0 6px;font-size:11px;color:#7ee7ff;letter-spacing:0.06em;opacity:0.9;">SCANNING HARDWARE...</div>
+          <div id="auto-tune-badge" style="margin:10px 0 6px;font-size:11px;color:#7ee7ff;letter-spacing:0.06em;opacity:0.9;">در حال بررسی سخت‌افزار...</div>
           <div class="menu-footer">
-            <button id="btn-open-settings-menu" class="btn-secondary">OPTICS & AUDIO SETTINGS</button>
+            <button id="btn-open-settings-menu" class="btn-secondary">تنظیمات تصویر و صدا</button>
           </div>
         </div>
       </div>
@@ -256,57 +257,57 @@
       <div id="pause-screen" class="overlay-screen hidden">
         <div class="terminal-card settings-card">
           <div class="terminal-top">
-            <span>FEED PAUSED // CAM-04 STANDBY</span>
+            <span>تصویر متوقف // دوربین ۴ در حالت آماده‌باش</span>
           </div>
-          <h2 id="pause-heading">TACTICAL CONFIGURATION</h2>
+          <h2 id="pause-heading">تنظیمات تاکتیکی</h2>
 
           <div class="settings-grid">
             <label class="setting-item">
-              <span>Mouse Sensitivity <strong id="val-sens">1.00</strong></span>
+              <span>حساسیت ماوس <strong id="val-sens">1.00</strong></span>
               <input id="set-sens" type="range" min="0.2" max="2.5" step="0.05" value="1.0" />
             </label>
             <label class="setting-item">
-              <span>ADS Sensitivity Scale <strong id="val-ads-sens">0.65</strong></span>
+              <span>حساسیت نشونه‌گیری <strong id="val-ads-sens">0.65</strong></span>
               <input id="set-ads-sens" type="range" min="0.2" max="1.2" step="0.05" value="0.65" />
             </label>
             <label class="setting-item">
-              <span>Bodycam Lens FOV <strong id="val-fov">100°</strong></span>
+              <span>زاویه دید دوربین (FOV) <strong id="val-fov">100°</strong></span>
               <input id="set-fov" type="range" min="80" max="115" step="1" value="100" />
             </label>
             <label class="setting-item">
-              <span>Fisheye Lens Warp <strong id="val-fisheye">0.14</strong></span>
+              <span>اعوجاج لنز فیش‌آی <strong id="val-fisheye">0.14</strong></span>
               <input id="set-fisheye" type="range" min="0" max="0.28" step="0.01" value="0.14" />
             </label>
             <label class="setting-item">
-              <span>Sensor ISO Grain <strong id="val-grain">0.045</strong></span>
+              <span>نویز حسگر دوربین <strong id="val-grain">0.045</strong></span>
               <input id="set-grain" type="range" min="0" max="0.12" step="0.005" value="0.045" />
             </label>
             <label class="setting-item">
-              <span>Master Audio Volume <strong id="val-vol">85%</strong></span>
+              <span>حجم صدای اصلی <strong id="val-vol">85%</strong></span>
               <input id="set-vol" type="range" min="0" max="1" step="0.05" value="0.85" />
             </label>
             <label class="setting-check">
               <input id="set-shadows" type="checkbox" />
-              <span>Dynamic Shadows (PCF Soft)</span>
+              <span>سایه‌های پویا (نرم PCF)</span>
             </label>
             <label class="setting-check">
               <input id="set-bloom" type="checkbox" checked />
-              <span>Optical Bloom & Muzzle Glow</span>
+              <span>درخشش نوری (Bloom)</span>
             </label>
             <label class="setting-check">
               <input id="set-ads-toggle" type="checkbox" />
-              <span>Toggle ADS (Instead of Hold RMB)</span>
+              <span>نشونه‌گیری با کلیک (به‌جای نگه‌داشتن)</span>
             </label>
             <label class="setting-check">
               <input id="set-crosshair" type="checkbox" checked />
-              <span>Tactical Hipfire Crosshair</span>
+              <span>نشانگر وسط صفحه (کراس‌هیر)</span>
             </label>
           </div>
 
           <div class="pause-actions">
-            <button id="btn-resume" class="btn-primary">RESUME OPERATION</button>
-            <button id="btn-restart" class="btn-secondary">RESTART MISSION</button>
-            <button id="btn-quit" class="btn-danger">ABORT TO TERMINAL</button>
+            <button id="btn-resume" class="btn-primary">ادامه عملیات</button>
+            <button id="btn-restart" class="btn-secondary">شروع مجدد مرحله</button>
+            <button id="btn-quit" class="btn-danger">خروج به منوی اصلی</button>
           </div>
         </div>
       </div>
@@ -315,24 +316,24 @@
       <div id="end-screen" class="overlay-screen hidden">
         <div class="terminal-card end-card">
           <div class="terminal-top">
-            <span id="end-badge" class="end-badge">SIGNAL LOST</span>
-            <span>UNIT-07 BODYCAM ARCHIVE</span>
+            <span id="end-badge" class="end-badge">قطع ارتباط</span>
+            <span>آرشیو دوربین واحد ۰۷</span>
           </div>
-          <h2 id="end-title">OPERATOR DOWN // FEED TERMINATED</h2>
+          <h2 id="end-title">عملیات متوقف شد</h2>
           <p id="end-sub" class="game-subtitle"></p>
 
           <div class="stats-grid">
-            <div class="stat-box"><span>WAVES CLEARED</span><strong id="stat-wave">0</strong></div>
-            <div class="stat-box"><span>HOSTILES KIA</span><strong id="stat-kills">0</strong></div>
-            <div class="stat-box"><span>HEADSHOTS</span><strong id="stat-hs">0</strong></div>
-            <div class="stat-box"><span>ACCURACY</span><strong id="stat-acc">0%</strong></div>
-            <div class="stat-box"><span>MISSION TIME</span><strong id="stat-time">00:00</strong></div>
-            <div class="stat-box"><span>RATING</span><strong id="stat-grade">-</strong></div>
+            <div class="stat-box"><span>موج‌های پاکسازی‌شده</span><strong id="stat-wave">0</strong></div>
+            <div class="stat-box"><span>حذف دشمنان</span><strong id="stat-kills">0</strong></div>
+            <div class="stat-box"><span>هدشات</span><strong id="stat-hs">0</strong></div>
+            <div class="stat-box"><span>دقت تیراندازی</span><strong id="stat-acc">0%</strong></div>
+            <div class="stat-box"><span>زمان عملیات</span><strong id="stat-time">00:00</strong></div>
+            <div class="stat-box"><span>امتیاز نهایی</span><strong id="stat-grade">-</strong></div>
           </div>
 
           <div class="pause-actions">
-            <button id="btn-end-retry" class="btn-primary">REDEPLOY UNIT</button>
-            <button id="btn-end-menu" class="btn-secondary">RETURN TO TERMINAL</button>
+            <button id="btn-end-retry" class="btn-primary">اعزام مجدد</button>
+            <button id="btn-end-menu" class="btn-secondary">بازگشت به منوی اصلی</button>
           </div>
         </div>
       </div>

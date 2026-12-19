@@ -1,10 +1,10 @@
 {
-  "version": "nfzero-cache-v5",
-  "totalBytes": 57097685,
+  "version": "nfzero-cache-v7",
+  "totalBytes": 57410418,
   "files": [
     {
       "url": "./index.html",
-      "size": 16066
+      "size": 17246
     },
     {
       "url": "./models/FpsRig.glb",
@@ -272,7 +272,7 @@
     },
     {
       "url": "./assets/campaignSystem.js",
-      "size": 21615
+      "size": 29775
     },
     {
       "url": "./assets/codHud.js",
@@ -285,6 +285,10 @@
     {
       "url": "./assets/coopMultiplayer.js",
       "size": 17025
+    },
+    {
+      "url": "./assets/fa-theme.css",
+      "size": 2737
     },
     {
       "url": "./assets/fc6Objectives.js",
@@ -345,6 +349,30 @@
     {
       "url": "./assets/vfx/explosion_smoke_opt.png",
       "size": 769544
+    },
+    {
+      "url": "./assets/fonts/Pinar-Bold.woff2",
+      "size": 39196
+    },
+    {
+      "url": "./assets/fonts/Pinar-ExtraBold.woff2",
+      "size": 39472
+    },
+    {
+      "url": "./assets/fonts/Pinar-Medium.woff2",
+      "size": 39312
+    },
+    {
+      "url": "./assets/fonts/Pinar-Regular.woff2",
+      "size": 39172
+    },
+    {
+      "url": "./assets/fonts/Rosha-Bold.otf",
+      "size": 71880
+    },
+    {
+      "url": "./assets/fonts/Rosha-Regular.otf",
+      "size": 71624
     }
   ]
 }

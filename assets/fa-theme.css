@@ -1,0 +1,142 @@
+@font-face {
+  font-family: 'PinarPro';
+  src: url('./fonts/Pinar-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PinarPro';
+  src: url('./fonts/Pinar-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PinarPro';
+  src: url('./fonts/Pinar-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PinarPro';
+  src: url('./fonts/Pinar-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rosha';
+  src: url('./fonts/Rosha-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rosha';
+  src: url('./fonts/Rosha-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body {
+  font-family: 'PinarPro', system-ui, -apple-system, Tahoma, sans-serif !important;
+}
+
+h1, h2, h3,
+.game-title,
+.mode-title,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.armory-wname,
+#nfz-cutscene-overlay,
+#nfz-preloader-overlay {
+  font-family: 'Rosha', 'PinarPro', system-ui, Tahoma, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+button, input, select, textarea,
+.terminal-card, .osd-panel, .fc6-tracker, .radio-feed,
+.setting-item, .setting-check, .stat-box, .armory-card {
+  font-family: 'PinarPro', system-ui, -apple-system, Tahoma, sans-serif !important;
+}
+
+.terminal-card,
+.settings-card,
+.end-card,
+.armory-card {
+  direction: rtl;
+  text-align: right;
+}
+
+.game-title {
+  letter-spacing: 0 !important;
+  line-height: 1.25;
+}
+
+.game-subtitle,
+.mode-desc,
+.env-label,
+.setting-item span,
+.setting-check span {
+  letter-spacing: 0 !important;
+  line-height: 1.65;
+}
+
+.mode-btn {
+  text-align: right;
+}
+
+.controls-strip kbd,
+.timestamp,
+.ammo-row,
+.osd-compass,
+#cod-compass-deg,
+#auto-tune-badge,
+#nfz-callsign-label,
+#nfz-callsign-input {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.menu-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.env-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-grid .setting-item span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Keep tactical bodycam corners & HUD coordinates anchored identically */
+.hud {
+  direction: ltr;
+}
+.hud .osd-panel,
+.hud .fc6-tracker,
+.hud .radio-feed {
+  direction: rtl;
+  text-align: right;
+}
+.hud .osd-panel.top-right {
+  direction: ltr;
+  text-align: right;
+}
+.hud .osd-panel.bottom-right {
+  direction: ltr;
+  text-align: right;
+}
