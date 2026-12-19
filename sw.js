@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nfzero-cache-v4';
+const CACHE_NAME = 'nfzero-cache-v5';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

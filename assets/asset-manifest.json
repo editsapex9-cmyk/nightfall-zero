@@ -1,10 +1,10 @@
 {
-  "version": "nfzero-cache-v1",
-  "totalBytes": 57068838,
+  "version": "nfzero-cache-v5",
+  "totalBytes": 57097685,
   "files": [
     {
       "url": "./index.html",
-      "size": 16011
+      "size": 16066
     },
     {
       "url": "./models/FpsRig.glb",
@@ -271,12 +271,16 @@
       "size": 4237
     },
     {
+      "url": "./assets/campaignSystem.js",
+      "size": 21615
+    },
+    {
       "url": "./assets/codHud.js",
       "size": 5345
     },
     {
       "url": "./assets/codSystems.js",
-      "size": 10704
+      "size": 11057
     },
     {
       "url": "./assets/coopMultiplayer.js",
@@ -300,7 +304,7 @@
     },
     {
       "url": "./assets/lightSystem.js",
-      "size": 11738
+      "size": 18562
     },
     {
       "url": "./assets/preloader.js",
