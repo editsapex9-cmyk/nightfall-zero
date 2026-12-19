@@ -1,11 +1,11 @@
 {
-  "version": "nfzero-cache-v9",
-  "totalBytes": 57435288,
+  "version": "nfzero-cache-v11",
+  "totalBytes": 57445531,
   "count": 94,
   "files": [
     {
       "url": "index.html",
-      "size": 17300
+      "size": 17311
     },
     {
       "url": "assets/armorySystem.js",
@@ -13,11 +13,11 @@
     },
     {
       "url": "assets/autoTuner.js",
-      "size": 4237
+      "size": 5071
     },
     {
       "url": "assets/campaignSystem.js",
-      "size": 29775
+      "size": 30048
     },
     {
       "url": "assets/codHud.js",
@@ -33,7 +33,7 @@
     },
     {
       "url": "assets/fa-theme.css",
-      "size": 11507
+      "size": 20406
     },
     {
       "url": "assets/fc6Objectives.js",
@@ -57,7 +57,7 @@
     },
     {
       "url": "assets/preloader.js",
-      "size": 8756
+      "size": 8757
     },
     {
       "url": "assets/readme-banner.svg",
@@ -65,7 +65,7 @@
     },
     {
       "url": "assets/touchControls.js",
-      "size": 14674
+      "size": 14899
     },
     {
       "url": "assets/vfx4k.js",

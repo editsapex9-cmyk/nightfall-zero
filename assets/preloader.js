@@ -1,5 +1,5 @@
 (function () {
-  const CACHE_NAME = 'nfzero-cache-v9';
+  const CACHE_NAME = 'nfzero-cache-v11';
   let deferredInstallPrompt = null;
 
   // Register Service Worker cleanly under GitHub Pages relative scope

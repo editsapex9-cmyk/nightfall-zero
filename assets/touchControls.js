@@ -1,9 +1,18 @@
 (function () {
-  const isTouchDevice =
-    (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches) ||
-    ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+  function detectTouchMobile() {
+    try {
+      if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+        return true;
+      }
+    } catch {}
+    const ua = navigator.userAgent || '';
+    if (/android|iphone|ipad|ipod|mobile|tablet/i.test(ua)) return true;
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches) return true;
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return true;
+    return false;
+  }
 
-  if (!isTouchDevice) return;
+  if (!detectTouchMobile()) return;
 
   const STORAGE_KEY = 'nfzero_touch_settings_v1';
   const defaultSettings = {
@@ -70,7 +79,6 @@
     } catch {}
   }
 
-  // Subtle magnetic aim assist during touch look when crosshair is near a living enemy
   function getAimAssistFactor(g) {
     if (!cfg.aimAssist || !g || !g.enemies || !Array.isArray(g.enemies.enemies) || !g.player || !g.player.pos) {
       return 1.0;
@@ -89,18 +97,15 @@
       if (distSq < 1.5 || distSq > 900) continue;
       const dist = Math.sqrt(distSq);
       const dot = (dx * fx + dz * fz) / dist;
-      // Only slow down slightly when enemy is inside ~8.5 deg cone in front of crosshair
-      if (dot > 0.988) {
-        return 0.58;
-      }
+      if (dot > 0.988) return 0.58;
     }
     return 1.0;
   }
 
   function buildControls() {
-    if (document.getElementById('nfz-touch-ui')) return;
+    if (document.getElementById('nfz-touch-ui')) return true;
     const hud = document.getElementById('hud');
-    if (!hud) return;
+    if (!hud) return false;
 
     const root = document.createElement('div');
     root.id = 'nfz-touch-ui';
@@ -108,9 +113,9 @@
 
     // Left Virtual Joystick (WASD)
     const joyBase = document.createElement('div');
-    joyBase.style.cssText = 'position:fixed;left:22px;bottom:24px;width:128px;height:128px;border-radius:50%;background:rgba(10,18,30,0.42);border:2px solid rgba(126,231,255,0.38);pointer-events:auto;touch-action:none;transform-origin:left bottom;';
+    joyBase.style.cssText = 'position:fixed;left:22px;bottom:22px;width:132px;height:132px;border-radius:50%;background:rgba(10,18,30,0.46);border:2px solid rgba(126,231,255,0.52);pointer-events:auto;touch-action:none;transform-origin:left bottom;';
     const joyKnob = document.createElement('div');
-    joyKnob.style.cssText = 'position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(126,231,255,0.45);border:2px solid #7ee7ff;transition:transform 0.04s linear;';
+    joyKnob.style.cssText = 'position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(126,231,255,0.55);border:2px solid #e0f7ff;box-shadow:0 0 12px rgba(126,231,255,0.35);transition:transform 0.04s linear;';
     joyBase.appendChild(joyKnob);
 
     let joyId = null;
@@ -141,7 +146,7 @@
         dy = (dy / dist) * maxR;
       }
       joyKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      const dead = maxR * 0.28;
+      const dead = maxR * 0.25;
       setMoveKey('w', 'KeyW', 'w', dy < -dead);
       setMoveKey('s', 'KeyS', 's', dy > dead);
       setMoveKey('a', 'KeyA', 'a', dx < -dead);
@@ -165,9 +170,9 @@
     }, { passive: true });
     joyBase.addEventListener('touchcancel', resetJoy, { passive: true });
 
-    // Right Touch-Look Area (drives player yaw/pitch directly with subtle Aim Assist)
+    // Right Touch-Look Area
     const lookZone = document.createElement('div');
-    lookZone.style.cssText = 'position:fixed;right:0;top:14%;width:52%;height:68%;pointer-events:auto;touch-action:none;';
+    lookZone.style.cssText = 'position:fixed;right:0;top:14%;width:54%;height:70%;pointer-events:auto;touch-action:none;';
     let lookId = null;
     let lastX = 0;
     let lastY = 0;
@@ -188,8 +193,7 @@
         lastY = t.clientY;
         if (g && g.player) {
           const baseSens = 0.0042 * (g.settings && g.settings.sensitivity ? g.settings.sensitivity : 1);
-          const assist = getAimAssistFactor(g);
-          const sens = baseSens * cfg.sens * assist;
+          const sens = baseSens * cfg.sens * getAimAssistFactor(g);
           if (typeof g.player.yaw === 'number') g.player.yaw -= dx * sens;
           if (typeof g.player.pitch === 'number') {
             g.player.pitch = Math.max(-1.25, Math.min(1.25, g.player.pitch - dy * sens));
@@ -205,7 +209,7 @@
     lookZone.addEventListener('touchend', endLook, { passive: true });
     lookZone.addEventListener('touchcancel', endLook, { passive: true });
 
-    // Scalable right action cluster container
+    // Scalable right action cluster
     const rightCluster = document.createElement('div');
     rightCluster.style.cssText = 'position:fixed;right:0;bottom:0;width:230px;height:210px;pointer-events:none;transform-origin:right bottom;';
 
@@ -213,7 +217,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = label;
-      b.style.cssText = 'position:fixed;pointer-events:auto;touch-action:none;border-radius:50%;font-family:Rosha,PinarPro,system-ui,sans-serif;font-weight:700;color:#e6f7ff;background:rgba(10,18,30,0.58);border:1.5px solid rgba(126,231,255,0.45);display:flex;align-items:center;justify-content:center;' + style;
+      b.style.cssText = 'position:fixed;pointer-events:auto;touch-action:none;border-radius:50%;font-family:Rosha,PinarPro,system-ui,sans-serif;font-weight:700;color:#f0f9ff;background:rgba(10,18,30,0.58);border:1.5px solid rgba(126,231,255,0.52);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);' + style;
       b.addEventListener('touchstart', (e) => {
         e.preventDefault();
         b.style.transform = 'scale(0.92)';
@@ -234,28 +238,28 @@
 
     makeBtn(
       'شلیک',
-      'position:absolute;right:24px;bottom:34px;width:82px;height:82px;font-size:15px;border-color:#f87171;background:rgba(185,28,28,0.52);',
+      'position:absolute;right:22px;bottom:28px;width:84px;height:84px;font-size:15px;border-color:#f87171;background:rgba(185,28,28,0.58);box-shadow:0 0 18px rgba(239,68,68,0.35);',
       () => { pulse(18); fireMouse(0, true); },
       () => fireMouse(0, false),
       rightCluster
     );
     makeBtn(
       'نشونه',
-      'position:absolute;right:122px;bottom:48px;width:62px;height:62px;font-size:12px;',
+      'position:absolute;right:122px;bottom:44px;width:62px;height:62px;font-size:12px;',
       () => { pulse(10); fireMouse(2, true); },
       () => fireMouse(2, false),
       rightCluster
     );
     makeBtn(
       'خشاب',
-      'position:absolute;right:34px;bottom:130px;width:54px;height:54px;font-size:11px;',
+      'position:absolute;right:32px;bottom:128px;width:54px;height:54px;font-size:11px;',
       () => { pulse(12); fireKey('KeyR', 'r', true); },
       () => fireKey('KeyR', 'r', false),
       rightCluster
     );
     makeBtn(
       'نشست',
-      'position:absolute;right:102px;bottom:122px;width:50px;height:50px;font-size:11px;',
+      'position:absolute;right:102px;bottom:120px;width:50px;height:50px;font-size:11px;',
       () => { pulse(10); fireKey('KeyC', 'c', true); },
       () => fireKey('KeyC', 'c', false),
       rightCluster
@@ -263,34 +267,32 @@
 
     const lightBtn = makeBtn(
       'چراغ',
-      'left:22px;top:76px;width:44px;height:44px;font-size:10px;border-radius:10px;',
+      'left:18px;top:14px;width:48px;height:38px;font-size:11px;border-radius:9px;',
       () => { pulse(8); fireKey('KeyF', 'f', true); },
       () => fireKey('KeyF', 'f', false)
     );
-    const nvgBtn = makeBtn(
-      'دیدشب',
-      'left:74px;top:76px;width:44px;height:44px;font-size:10px;border-radius:10px;',
-      () => { pulse(8); fireKey('KeyN', 'n', true); },
-      () => fireKey('KeyN', 'n', false)
-    );
     const swapBtn = makeBtn(
       'سلاح',
-      'left:126px;top:76px;width:44px;height:44px;font-size:10px;border-radius:10px;',
+      'left:72px;top:14px;width:48px;height:38px;font-size:11px;border-radius:9px;',
       () => {
         pulse(10);
         const g = window.__GAME__;
         if (!g || !g.weapons || typeof g.weapons.switchWeapon !== 'function') return;
         const order = ['sidearm', 'mk18', 'carbine'];
         const cur = order.indexOf(g.weapons.activeId);
-        const next = order[(cur + 1) % order.length];
-        g.weapons.switchWeapon(next);
+        g.weapons.switchWeapon(order[(cur + 1) % order.length]);
       }
     );
+    const nvgBtn = makeBtn(
+      'دیدشب',
+      'left:126px;top:14px;width:52px;height:38px;font-size:10px;border-radius:9px;',
+      () => { pulse(8); fireKey('KeyN', 'n', true); },
+      () => fireKey('KeyN', 'n', false)
+    );
 
-    // Pause button (phones have no Esc key)
     const pauseBtn = makeBtn(
       'مکث',
-      'right:22px;top:76px;width:48px;height:42px;font-size:11px;border-radius:10px;border-color:rgba(251,191,36,0.65);color:#fde68a;',
+      'right:18px;top:14px;width:50px;height:38px;font-size:11px;border-radius:9px;border-color:rgba(251,191,36,0.75);color:#fde68a;',
       () => {
         pulse(10);
         fireKey('Escape', 'Escape', true);
@@ -298,10 +300,9 @@
       }
     );
 
-    // Compact Touch Settings Drawer
     const panel = document.createElement('div');
     panel.dir = 'rtl';
-    panel.style.cssText = 'position:fixed;right:22px;top:128px;width:215px;padding:12px 14px;border-radius:12px;background:rgba(9,14,22,0.92);border:1px solid rgba(126,231,255,0.4);color:#e6f7ff;font-family:PinarPro,Rosha,system-ui,sans-serif;font-size:11px;pointer-events:auto;display:none;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,0.65);';
+    panel.style.cssText = 'position:fixed;right:18px;top:62px;width:215px;padding:12px 14px;border-radius:12px;background:rgba(9,14,22,0.94);border:1px solid rgba(126,231,255,0.45);color:#e6f7ff;font-family:PinarPro,Rosha,system-ui,sans-serif;font-size:11px;pointer-events:auto;display:none;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,0.65);';
     panel.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#7ee7ff;"><span>تنظیمات لمس</span><span id="nfz-t-sens-v" style="direction:ltr;"></span></div>' +
       '<label style="display:flex;flex-direction:column;gap:4px;">حساسیت دوربین<input id="nfz-t-sens" type="range" min="0.4" max="2.2" step="0.05" style="accent-color:#fbbf24;"></label>' +
@@ -311,7 +312,7 @@
 
     const gearBtn = makeBtn(
       'لمس',
-      'right:78px;top:76px;width:48px;height:42px;font-size:11px;border-radius:10px;',
+      'right:74px;top:14px;width:48px;height:38px;font-size:11px;border-radius:9px;',
       () => {
         pulse(8);
         panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
@@ -323,10 +324,9 @@
       rightCluster.style.transform = `scale(${cfg.scale.toFixed(2)})`;
     }
 
-    root.append(lookZone, joyBase, rightCluster, lightBtn, nvgBtn, swapBtn, pauseBtn, gearBtn, panel);
+    root.append(lookZone, joyBase, rightCluster, lightBtn, swapBtn, nvgBtn, pauseBtn, gearBtn, panel);
     hud.appendChild(root);
 
-    // Wire settings panel inputs
     const sensEl = panel.querySelector('#nfz-t-sens');
     const sensV = panel.querySelector('#nfz-t-sens-v');
     const scaleEl = panel.querySelector('#nfz-t-scale');
@@ -362,8 +362,16 @@
       saveSettings(cfg);
       if (cfg.haptics) pulse(16);
     });
+    return true;
   }
 
-  if (document.readyState !== 'loading') buildControls();
-  else window.addEventListener('DOMContentLoaded', buildControls);
+  function ensureControls() {
+    if (buildControls()) return;
+    const retry = setInterval(() => {
+      if (buildControls()) clearInterval(retry);
+    }, 200);
+  }
+
+  if (document.readyState !== 'loading') ensureControls();
+  else window.addEventListener('DOMContentLoaded', ensureControls);
 })();

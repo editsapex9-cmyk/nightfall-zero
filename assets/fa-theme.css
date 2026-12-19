@@ -442,3 +442,304 @@ button, input, select, textarea,
   }
 }
 
+/* === EXACT REFERENCE MENU (Inspired by عملیات آخر) & ULTRA-CLEAN MOBILE HUD (v11) === */
+#menu-screen.overlay-screen {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 12, 20, 0.88) 0%,
+    rgba(6, 12, 20, 0.62) 44%,
+    rgba(6, 12, 20, 0.14) 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 20px 36px !important;
+  direction: ltr !important;
+}
+
+#menu-screen .terminal-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: min(390px, 52vw) !important;
+  max-width: 92vw !important;
+  height: auto !important;
+  max-height: 94vh !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Hide every cluttered box/button — keep ONLY title + 3 clean buttons */
+#menu-screen .terminal-top,
+#menu-screen .game-subtitle,
+#menu-screen .env-selector,
+#menu-screen .mode-grid,
+#menu-screen .controls-strip,
+#menu-screen #auto-tune-badge,
+#menu-screen .coop-panel,
+#menu-screen .quality-bar,
+#menu-screen #btn-open-armory,
+#menu-screen #nfz-campaign-bar > div:first-child,
+#menu-screen .menu-footer button:not(#btn-open-settings-menu) {
+  display: none !important;
+}
+
+#menu-screen .game-title {
+  font-family: 'Rosha', 'PinarPro', system-ui, sans-serif !important;
+  font-size: clamp(32px, 5.2vw, 50px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  margin: 0 0 2px !important;
+  color: #f8fafc !important;
+  text-align: right !important;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.78) !important;
+}
+
+#menu-screen .game-title::before {
+  content: "فصل ۱  /  طبقه منفی ۹  ·  اندروید";
+  display: block;
+  font-family: 'PinarPro', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f5b96b;
+  border-right: 3px solid #ffa94d;
+  padding-right: 9px;
+  margin-bottom: 8px;
+  letter-spacing: 0;
+}
+
+#menu-screen .game-title::after {
+  content: "پایگاه سیاه ۰۹  ·  ورود خاموش";
+  display: block;
+  font-family: 'PinarPro', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.85);
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+#menu-screen #nfz-campaign-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 8px !important;
+}
+
+#menu-screen #nfz-campaign-bar > div:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+
+/* Button 1: Warm amber full-width primary CTA (matches ادامه عملیات) */
+#menu-screen #btn-campaign-continue {
+  width: 100% !important;
+  padding: 13px 20px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  border-radius: 3px !important;
+  border: 1px solid #ffbe76 !important;
+  background: #ffa94d !important;
+  color: #10161e !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+  clip-path: none !important;
+}
+
+/* Button 2: Dark translucent slate rectangle (matches شروع دوباره) */
+#menu-screen #nfz-campaign-bar button:not(#btn-campaign-continue) {
+  width: 100% !important;
+  padding: 11px 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border-radius: 3px !important;
+  background: rgba(18, 28, 38, 0.68) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #f1f5f9 !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+#menu-screen .menu-footer {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  display: flex !important;
+  justify-content: stretch !important;
+}
+
+/* Button 3: Dark translucent slate rectangle (matches تنظیمات) */
+#menu-screen #btn-open-settings-menu {
+  width: 100% !important;
+  padding: 11px 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border-radius: 3px !important;
+  background: rgba(18, 28, 38, 0.68) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #f1f5f9 !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+/* === ZERO-CLUTTER MOBILE GAMEPLAY HUD === */
+@media (pointer: coarse), (max-width: 960px), (max-height: 560px) {
+  #menu-screen.overlay-screen {
+    padding: 14px 24px !important;
+  }
+  #menu-screen .terminal-card {
+    width: min(320px, 50vw) !important;
+    gap: 7px !important;
+  }
+  #menu-screen .game-title {
+    font-size: clamp(26px, 4.6vw, 38px) !important;
+  }
+  #menu-screen .game-title::before {
+    font-size: 10.5px;
+    margin-bottom: 5px;
+  }
+  #menu-screen .game-title::after {
+    font-size: 11.5px;
+    margin-top: 5px;
+    margin-bottom: 6px;
+  }
+  #menu-screen #btn-campaign-continue {
+    padding: 11px 16px !important;
+    font-size: 15px !important;
+  }
+  #menu-screen #nfz-campaign-bar button:not(#btn-campaign-continue),
+  #menu-screen #btn-open-settings-menu {
+    padding: 9px 16px !important;
+    font-size: 13px !important;
+  }
+
+  .cam-corner,
+  .cod-compass-bar,
+  .osd-panel.top-left,
+  .osd-panel.top-right,
+  .cod-killfeed,
+  .cod-killstreak-bar,
+  .hud-cash-pill,
+  .coop-ally-pill,
+  .radio-feed,
+  #fc6-obj-2,
+  #fc6-obj-3,
+  .fc6-header,
+  .osd-panel.bottom-left .bio-row,
+  .osd-panel.bottom-left .stealth-pill,
+  .osd-panel.bottom-right .weapon-header,
+  .osd-panel.bottom-right .gear-row {
+    display: none !important;
+  }
+
+  /* Guarantee joystick & touch UI are always visible on top */
+  #nfz-touch-ui {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .fc6-tracker {
+    top: 10px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: auto !important;
+    max-width: 48vw !important;
+    padding: 5px 14px !important;
+    z-index: 8200 !important;
+    border: 1px solid rgba(255, 169, 77, 0.5) !important;
+    border-radius: 999px !important;
+    background: rgba(8, 13, 20, 0.62) !important;
+  }
+  .fc6-obj {
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #fef3c7 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Compact readable minimap top-left (out of center view) */
+  .cod-minimap-wrap {
+    display: block !important;
+    top: 54px !important;
+    left: 14px !important;
+    width: 88px !important;
+    height: 88px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid rgba(56, 189, 248, 0.55) !important;
+    background: rgba(6, 12, 20, 0.72) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+    z-index: 8200 !important;
+  }
+  .cod-minimap-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .cod-minimap-label {
+    font-size: 8.5px !important;
+    bottom: 2px !important;
+    left: 4px !important;
+    color: #bae6fd !important;
+  }
+
+  /* Move HP & Armor right beside the minimap so nothing overlaps */
+  .osd-panel.bottom-left {
+    top: 54px !important;
+    left: 110px !important;
+    width: 124px !important;
+    padding: 5px 8px !important;
+    border-radius: 8px !important;
+    z-index: 8200 !important;
+  }
+
+  .osd-panel.bottom-left {
+    top: 54px !important;
+    bottom: auto !important;
+    left: 110px !important;
+    width: 124px !important;
+    padding: 5px 8px !important;
+    border-radius: 8px !important;
+    border-left: 2px solid #38bdf8 !important;
+    clip-path: none !important;
+    background: rgba(8, 13, 20, 0.62) !important;
+  }
+  .osd-panel.bottom-left .bar-group { margin-top: 3px !important; }
+  .osd-panel.bottom-left .bar-label { font-size: 9px !important; margin-bottom: 1px !important; }
+  .osd-panel.bottom-left .bar-track { height: 5px !important; }
+
+  .osd-panel.bottom-right {
+    bottom: 16px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    min-width: 0 !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 169, 77, 0.45) !important;
+    clip-path: none !important;
+    background: rgba(8, 13, 20, 0.6) !important;
+  }
+  .ammo-row { margin: 0 !important; align-items: baseline !important; gap: 5px !important; }
+  .ammo-count { font-size: 20px !important; }
+  .ammo-cap { font-size: 11px !important; }
+  .mode-pill { display: none !important; }
+}
+

@@ -4,11 +4,11 @@
   const MISSIONS = [
     {
       id: 0,
-      code: 'ACT I',
-      title: 'SILENT ENTRY',
+      code: 'فصل ۱',
+      title: 'ورود خاموش',
       faTitle: 'ورود خاموش',
       sector: 'corridor',
-      sectorLabel: 'SUB-LEVEL 09',
+      sectorLabel: 'طبقه منفی ۹',
       mode: 'raid',
       targetKills: 6,
       reward: 500,
@@ -16,11 +16,11 @@
     },
     {
       id: 1,
-      code: 'ACT II',
-      title: 'BLACKOUT SWEEP',
+      code: 'فصل ۲',
+      title: 'پاکسازی تاریکی',
       faTitle: 'پاکسازی تاریکی',
       sector: 'night',
-      sectorLabel: 'OUTER YARD // NIGHT',
+      sectorLabel: 'حیاط بیرونی // شب',
       mode: 'sweep',
       targetKills: 10,
       reward: 800,
@@ -28,11 +28,11 @@
     },
     {
       id: 2,
-      code: 'ACT III',
-      title: 'DAWN BREACH',
+      code: 'فصل ۳',
+      title: 'یورش سپیده‌دم',
       faTitle: 'یورش سپیده‌دم',
       sector: 'day',
-      sectorLabel: 'OUTER YARD // DAWN',
+      sectorLabel: 'حیاط بیرونی // سپیده‌دم',
       mode: 'raid',
       targetKills: 14,
       reward: 1200,
@@ -40,11 +40,11 @@
     },
     {
       id: 3,
-      code: 'ACT IV',
-      title: 'ZERO HOUR',
+      code: 'فصل ۴',
+      title: 'ساعت صفر',
       faTitle: 'ساعت صفر',
       sector: 'corridor',
-      sectorLabel: 'SUB-LEVEL 09 // CORE',
+      sectorLabel: 'طبقه منفی ۹ // هسته',
       mode: 'sweep',
       targetKills: 18,
       reward: 2000,
@@ -155,9 +155,9 @@
     const topBar = document.createElement('div');
     topBar.style.cssText = 'height:12vh;background:#020408;border-bottom:1px solid rgba(126,231,255,0.22);display:flex;align-items:flex-end;justify-content:space-between;padding:10px 26px;color:#7ee7ff;font-size:11px;letter-spacing:0.16em;';
     const topLeft = document.createElement('span');
-    topLeft.textContent = `CLASSIFIED // ${state.callsign} // ${m.sectorLabel}`;
+    topLeft.textContent = `محرمانه // ${state.callsign} // ${m.sectorLabel}`;
     const topRight = document.createElement('span');
-    topRight.textContent = 'CAM-04 • LIVE FEED';
+    topRight.textContent = 'دوربین ۴ • زنده';
     topBar.append(topLeft, topRight);
 
     const center = document.createElement('div');
@@ -176,7 +176,7 @@
 
     const goal = document.createElement('div');
     goal.style.cssText = 'margin-top:10px;font-size:12px;color:#7ee7ff;direction:ltr;text-align:right;letter-spacing:0.06em;';
-    goal.textContent = `OBJECTIVE: ELIMINATE ${m.targetKills} HOSTILES  •  REWARD: +$${m.reward}`;
+    goal.textContent = `هدف: حذف ${m.targetKills} دشمن  •  پاداش: ${m.reward}`;
 
     center.append(actTag, faH, line, goal);
 
@@ -186,11 +186,11 @@
     const skipBtn = document.createElement('button');
     skipBtn.type = 'button';
     skipBtn.style.cssText = 'padding:6px 14px;border-radius:6px;border:1px solid rgba(126,231,255,0.45);background:rgba(12,24,38,0.8);color:#e6f7ff;font-size:11px;font-weight:700;letter-spacing:0.1em;cursor:pointer;';
-    skipBtn.textContent = 'SKIP [SPACE]';
+    skipBtn.textContent = 'رد کردن';
 
     const status = document.createElement('span');
     status.style.cssText = 'font-size:11px;color:#64748b;letter-spacing:0.12em;';
-    status.textContent = 'OPERATION NIGHTFALL // BLACKSITE-09';
+    status.textContent = 'سقوط شب // پایگاه سیاه ۰۹';
 
     botBar.append(status, skipBtn);
     wrap.append(topBar, center, botBar);
@@ -238,10 +238,10 @@
 
   // --- Enemy Archetype System (4 distinct classes using Soldier.glb @ full PBR quality) ---
   const ARCHETYPES = {
-    RECON:     { label: 'RECON',     scale: 0.94, hp: 75,  tint: [0.68, 0.88, 0.66], speed: 1.22, bonus: 0 },
-    RIFLEMAN:  { label: 'RIFLEMAN',  scale: 1.00, hp: 100, tint: [0.85, 0.88, 0.92], speed: 1.00, bonus: 0 },
-    ENFORCER:  { label: 'ENFORCER',  scale: 1.08, hp: 175, tint: [0.46, 0.50, 0.58], speed: 0.86, bonus: 75 },
-    COMMANDER: { label: 'COMMANDER', scale: 1.12, hp: 240, tint: [0.95, 0.48, 0.44], speed: 0.94, bonus: 250 }
+    RECON:     { label: 'دیده‌بان',     scale: 0.94, hp: 75,  tint: [0.68, 0.88, 0.66], speed: 1.22, bonus: 0 },
+    RIFLEMAN:  { label: 'تفنگدار',  scale: 1.00, hp: 100, tint: [0.85, 0.88, 0.92], speed: 1.00, bonus: 0 },
+    ENFORCER:  { label: 'زرهی',  scale: 1.08, hp: 175, tint: [0.46, 0.50, 0.58], speed: 0.86, bonus: 75 },
+    COMMANDER: { label: 'فرمانده', scale: 1.12, hp: 240, tint: [0.95, 0.48, 0.44], speed: 0.94, bonus: 250 }
   };
   const archMatCache = new Map();
 
@@ -306,8 +306,8 @@
           announcedHeavy = true;
           pushToast(
             archKey === 'COMMANDER'
-              ? '[INTEL]: SYNDICATE COMMANDER DETECTED (+$250 BOUNTY)'
-              : '[INTEL]: HEAVY ENFORCER IN SECTOR',
+              ? '[گزارش]: فرمانده سندیکا شناسایی شد (+۲۵۰ پاداش)'
+              : '[گزارش]: نیروی زرهی سنگین در منطقه',
             archKey === 'COMMANDER' ? '#f87171' : '#fbbf24'
           );
         }
@@ -316,7 +316,7 @@
         const arch = ARCHETYPES[f._nfzArch];
         if (arch && arch.bonus > 0 && typeof window.__ARMORY_AWARD__ === 'function') {
           window.__ARMORY_AWARD__(arch.bonus);
-          pushToast(`${arch.label} DOWN (+$${arch.bonus})`, '#fbbf24');
+          pushToast(`${arch.label} حذف شد (+${arch.bonus})`, '#fbbf24');
         }
       }
     }
@@ -381,7 +381,7 @@
 
     const rewardShown = firstTime ? m.reward : Math.round(m.reward * 0.4);
     pushToast(
-      `MISSION COMPLETE: ${m.code} (+$${rewardShown}) • PROGRESS SAVED`,
+      `مرحله ${m.code} تکمیل شد (+${rewardShown}) • ذخیره شد`,
       '#42e88a'
     );
     showNextMissionBanner(missionIdx);
@@ -454,12 +454,12 @@
     if (contBtn) {
       const m = MISSIONS[state.currentMission] || MISSIONS[0];
       contBtn.textContent = state.started
-        ? `CONTINUE: ${m.code} // ${m.title}`
-        : `START CAMPAIGN: ${m.code}`;
+        ? `ادامه ${m.code}: ${m.faTitle}`
+        : `شروع بازی (${m.code})`;
     }
     const csBadge = document.getElementById('nfz-callsign-label');
     if (csBadge) {
-      csBadge.textContent = `OPERATOR: ${state.callsign} • ${state.completed.length}/${MISSIONS.length} DONE`;
+      csBadge.textContent = `اپراتور: ${state.callsign} • ${state.completed.length}/${MISSIONS.length} تکمیل`;
     }
   }
 
@@ -502,7 +502,7 @@
 
       const meta = document.createElement('div');
       meta.style.cssText = 'font-size:11px;color:#94a3b8;direction:ltr;text-align:right;';
-      meta.textContent = `Sector: ${m.sectorLabel} • Goal: ${m.targetKills} KIA • Reward: $${m.reward}`;
+      meta.textContent = `منطقه: ${m.sectorLabel} • هدف: ${m.targetKills} حذف • پاداش: ${m.reward}`;
 
       info.append(header, brief, meta);
 
@@ -547,7 +547,7 @@
       lbl.style.cssText = 'font-size:10px;letter-spacing:0.1em;color:#7ee7ff;';
       const sub = document.createElement('span');
       sub.style.cssText = 'font-size:11px;color:#94a3b8;';
-      sub.textContent = 'LOCAL DEVICE SAVE (INDEPENDENT PER SYSTEM)';
+      sub.textContent = 'ذخیره محلی روی همین دستگاه';
       left.append(lbl, sub);
 
       const right = document.createElement('div');
@@ -564,7 +564,7 @@
       openBtn.type = 'button';
       openBtn.className = 'btn-secondary';
       openBtn.style.cssText = 'padding:8px 12px;font-size:11px;';
-      openBtn.textContent = 'MISSIONS & SAVE';
+      openBtn.textContent = 'انتخاب مرحله';
       openBtn.addEventListener('click', () => {
         const modal = document.getElementById('nfz-campaign-modal');
         if (modal) {
@@ -592,12 +592,12 @@
       top.className = 'terminal-top';
       top.style.justifyContent = 'space-between';
       const topTitle = document.createElement('span');
-      topTitle.textContent = 'CAMPAIGN // NIGHTFALL STORY & LOCAL SAVE';
+      topTitle.textContent = 'مراحل داستانی و ذخیره محلی';
       const closeTop = document.createElement('button');
       closeTop.type = 'button';
       closeTop.className = 'btn-secondary';
       closeTop.style.cssText = 'padding:4px 10px;font-size:11px;';
-      closeTop.textContent = 'CLOSE';
+      closeTop.textContent = 'بستن';
       closeTop.addEventListener('click', () => modal.classList.add('hidden'));
       top.append(topTitle, closeTop);
 
