@@ -149,12 +149,16 @@ jobs:
           cd android
           chmod +x gradlew
           if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.jks
+            CLEAN_B64="$(printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]')"
+            CLEAN_STORE_PW="$(printf '%s' "$ANDROID_KEYSTORE_PASSWORD" | tr -d '\r\n')"
+            CLEAN_ALIAS="$(printf '%s' "$ANDROID_KEY_ALIAS" | tr -d '[:space:]')"
+            CLEAN_KEY_PW="$(printf '%s' "$ANDROID_KEY_PASSWORD" | tr -d '\r\n')"
+            printf '%s' "$CLEAN_B64" | base64 -d > app/release.jks
             ./gradlew assembleRelease \
               -PRELEASE_STORE_FILE=release.jks \
-              -PRELEASE_STORE_PASSWORD="$ANDROID_KEYSTORE_PASSWORD" \
-              -PRELEASE_KEY_ALIAS="$ANDROID_KEY_ALIAS" \
-              -PRELEASE_KEY_PASSWORD="$ANDROID_KEY_PASSWORD"
+              -PRELEASE_STORE_PASSWORD="$CLEAN_STORE_PW" \
+              -PRELEASE_KEY_ALIAS="$CLEAN_ALIAS" \
+              -PRELEASE_KEY_PASSWORD="$CLEAN_KEY_PW"
             cp app/build/outputs/apk/release/app-release.apk ../NIGHTFALL-ZERO-Android.apk
             echo "Built SIGNED RELEASE APK for Myket / Cafe Bazaar."
           else
